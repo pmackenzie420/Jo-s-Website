@@ -16,7 +16,7 @@
       "dest": "/"
     },
     {
-      "src": "^/(prices|contact|privacy|order|checkout|success|admin)/+$",
+      "src": "^/(prices|poules-pondeuses|contact|privacy|order|checkout|success|admin|faq/(laying-hens|day-old-chicks|lambs))/+$",
       "status": 308,
       "dest": "/$1"
     },
@@ -31,7 +31,7 @@
       "handle": "filesystem"
     },
     {
-      "src": "^/(prices|contact|privacy|order|checkout|success|admin)$",
+      "src": "^/(prices|poules-pondeuses|contact|privacy|order|checkout|success|admin|faq/(laying-hens|day-old-chicks|lambs))$",
       "dest": "/index.html"
     }
   ]

@@ -224,13 +224,15 @@
   width: calc(100% - 40px);
   max-width: 1250px;
   margin: 0 auto;
+  position: relative;
 }
 
 .brown-nav-content {
   width: 100%;
   padding: 0 40px;
   display: flex;
-  gap: 40px;
+  flex-wrap: wrap;
+  gap: clamp(12px, 3vw, 40px);
   box-sizing: border-box;
 }
 
@@ -252,6 +254,93 @@
 .nav-link.active {
   font-weight: 900;
   color: rgba(255, 255, 255, 0.95);
+}
+
+/* Desktop FAQ dropdown */
+.nav-dropdown {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.nav-dropdown-trigger {
+  background: transparent;
+  border: none;
+  cursor: pointer;
+}
+
+.nav-dropdown-menu {
+  display: none;
+  position: absolute;
+  top: 100%;
+  left: 0;
+  background: var(--color-accent);
+  border-radius: var(--radius-sm);
+  min-width: 190px;
+  flex-direction: column;
+  overflow: hidden;
+  z-index: 20;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.2);
+}
+
+.nav-dropdown:hover .nav-dropdown-menu {
+  display: flex;
+}
+
+.nav-dropdown-item {
+  display: block;
+  padding: 11px 18px;
+  color: #ffffff;
+  text-decoration: none;
+  font-size: 15px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.3px;
+  white-space: nowrap;
+  transition: background-color 0.15s;
+}
+
+.nav-dropdown-item:hover,
+.nav-dropdown-item.active {
+  background-color: rgba(255, 255, 255, 0.15);
+}
+
+/* Mobile FAQ sub-menu */
+.mobile-faq-group {
+  display: flex;
+  flex-direction: column;
+}
+
+.mobile-faq-trigger {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+}
+
+.mobile-faq-arrow {
+  font-size: 18px;
+  line-height: 1;
+  display: inline-block;
+  transition: transform 0.2s ease;
+}
+
+.mobile-faq-arrow.open {
+  transform: rotate(90deg);
+}
+
+.mobile-faq-sub {
+  display: flex;
+  flex-direction: column;
+  padding-left: 12px;
+}
+
+.mobile-faq-sub-link {
+  font-size: 14px !important;
+  opacity: 0.9;
 }
 
 @media (max-width: 800px) {

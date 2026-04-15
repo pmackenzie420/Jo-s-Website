@@ -5,6 +5,10 @@ import MainGate from '../components/MainGate';
 import SeoManager from '../components/SeoManager';
 import Home from '../pages/Home';
 import Prices from '../pages/Prices';
+import PoulesPondeuses from '../pages/PoulesPondeuses';
+import LayingHensFaq from '../pages/faq/LayingHensFaq';
+import DayOldChicksFaq from '../pages/faq/DayOldChicksFaq';
+import LambsFaq from '../pages/faq/LambsFaq';
 import Contact from '../pages/Contact';
 import Privacy from '../pages/Privacy';
 import Order from '../pages/Order';
@@ -88,6 +92,10 @@ export default function DesktopApp() {
         )}>
           <Route path="/" element={<Home lang={lang} />} />
           <Route path="/prices" element={<Prices lang={lang} />} />
+          <Route path="/poules-pondeuses" element={<PoulesPondeuses lang={lang} />} />
+          <Route path="/faq/laying-hens" element={<LayingHensFaq lang={lang} />} />
+          <Route path="/faq/day-old-chicks" element={<DayOldChicksFaq lang={lang} />} />
+          <Route path="/faq/lambs" element={<LambsFaq lang={lang} />} />
           <Route path="/contact" element={<Contact lang={lang} />} />
           <Route path="/privacy" element={<Privacy lang={lang} />} />
           <Route path="/order" element={<Order lang={lang} />} />
