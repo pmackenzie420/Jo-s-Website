@@ -8,13 +8,16 @@ on:
 jobs:
   ping:
     runs-on: ubuntu-latest
+    timeout-minutes: 2
     steps:
       - name: Ping heartbeat URL
         env:
           HEARTBEAT_URL: ${{ secrets.HEARTBEAT_URL }}
         run: |
           if [ -z "$HEARTBEAT_URL" ]; then
-            echo "HEARTBEAT_URL secret not set; skipping."
-            exit 0
+            echo "HEARTBEAT_URL secret not set."
+            exit 1
           fi
-          curl -fsS "$HEARTBEAT_URL" || true
+          curl -fLsS --connect-timeout 15 --max-time 60 "$HEARTBEAT_URL" -o heartbeat.json
+          cat heartbeat.json
+          jq -e '.ok == true and .db == "ok"' heartbeat.json
