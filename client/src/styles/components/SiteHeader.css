@@ -336,3 +336,38 @@
     min-height: 36px;
   }
 }
+
+.brown-nav-content { align-items: center; }
+.nav-cart {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 44px;
+  min-width: 50px;
+  margin-left: auto;
+  padding: 0 6px;
+  border: 0;
+  border-radius: var(--radius-xs);
+  background: transparent;
+  color: white;
+  font-weight: 700;
+  cursor: pointer;
+}
+.nav-cart span { font-size: 14px; font-variant-numeric: tabular-nums; }
+.nav-cart:hover { background: rgba(255,255,255,.12); }
+.nav-cart:focus-visible { outline-color: white; }
+.green-bar-content .nav-cart { display: none; }
+@media (max-width: 800px) {
+  .green-top-bar { padding-block: 2px; }
+  .green-bar-content { gap: 12px; }
+  .green-bar-content .nav-cart { display: inline-flex; margin-left: 0; }
+}
+@media (min-width: 801px) and (max-width: 1020px) {
+  .brown-nav-content { gap: 16px; padding-inline: 22px; }
+}
+@media (max-width: 380px) {
+  .green-bar-content { gap: 6px; padding-inline: 12px; }
+  .lang-toggle { white-space: nowrap; }
+  .nav-cart { min-width: 40px; padding-inline: 2px; }
+}

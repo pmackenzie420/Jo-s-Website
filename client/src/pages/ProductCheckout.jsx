@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useOutletContext } from 'react-router-dom';
 import axios from 'axios';
-import { cartItems, CART_KEY, readCart } from '../utils/productCart';
+import { cartItems, formatPrice } from '../utils/productCart';
 import { API_URL } from '../constants/api';
 import '../styles/pages/ProductCheckout.css';
 
@@ -39,7 +39,7 @@ const formatDate = (value, lang) => {
 };
 export default function ProductCheckout({ lang }) {
   const t = TEXT[lang] || TEXT.fr;
-  const [cart] = useState(readCart);
+  const { cart, completeRequest } = useOutletContext();
   const [form, setForm] = useState({ name: '', email: '', phone: '', address: '', notes: '', pickupLocation: '', pickupDate: '', deliveryPreference: '' });
   const [dates, setDates] = useState([]);
   const [datesLoading, setDatesLoading] = useState(false);
@@ -68,7 +68,7 @@ export default function ProductCheckout({ lang }) {
     event.preventDefault();
     setError('');
     if (!items.length) return;
-    if (hasMeat && (!form.pickupLocation || !form.pickupDate)) { setError(t.selectPickup); return; }
+    if (hasMeat && (!form.pickupLocation || !dates.includes(form.pickupDate) || datesLoading)) { setError(t.selectPickup); return; }
     setSubmitting(true);
     try {
       const { data } = await axios.post(`${API_URL}/product-orders`, {
@@ -79,7 +79,7 @@ export default function ProductCheckout({ lang }) {
         deliveryPreference: form.deliveryPreference,
         items: items.map((item) => ({ sku: item.sku, quantity: item.qty, option: item.option }))
       });
-      sessionStorage.removeItem(CART_KEY);
+      completeRequest(items);
       setReference(data.reference || '');
     } catch (requestError) {
       setError(requestError?.response?.data?.error || t.error);
@@ -136,7 +136,7 @@ export default function ProductCheckout({ lang }) {
           {error && <p className="product-request-error" role="alert">{error}</p>}
           <button className="shop-checkout-button" type="submit" disabled={submitting}>{submitting ? t.submitting : t.submit}</button>
         </form>
-        <aside className="product-checkout-summary"><h2>{t.summary}</h2>{items.map((item) => <div className="product-checkout-line" key={item.key}><span>{item.qty} × {item.title[lang] || item.title.en}{item.option ? ` (${item.option})` : ''}</span><strong>${((item.sampleUnitCents * item.qty) / 100).toFixed(2)}</strong></div>)}<div className="product-checkout-total"><span>{t.subtotal}</span><strong>${(subtotal / 100).toFixed(2)}</strong></div></aside>
+        <aside className="product-checkout-summary"><h2>{t.summary}</h2>{items.map((item) => <div className="product-checkout-line" key={item.key}><span>{item.qty} × {item.title[lang] || item.title.en}{item.option ? ` (${item.option})` : ''}</span><strong>{formatPrice(item.sampleUnitCents * item.qty, lang)}</strong></div>)}<div className="product-checkout-total"><span>{t.subtotal}</span><strong>{formatPrice(subtotal, lang)}</strong></div></aside>
       </div>
     </main>
   );

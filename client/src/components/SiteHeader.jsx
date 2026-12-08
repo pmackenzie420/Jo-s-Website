@@ -27,7 +27,7 @@ const MOBILE_STICKY_HIDE_SCROLL_Y = 260;
 const MOBILE_STICKY_SLIDE_DISTANCE = 120;
 const MOBILE_STICKY_PROGRESS_EPSILON = 0.01;
 
-export default function SiteHeader({ lang, setLang }) {
+export default function SiteHeader({ lang, setLang, cartCount, openCart }) {
     const t = contentMap[lang];
     const location = useLocation();
     const [isMenuOpen, setIsMenuOpen] = useState(false);
@@ -143,6 +143,16 @@ export default function SiteHeader({ lang, setLang }) {
         setIsMenuOpen(false);
     };
 
+    const cartButton = <button type="button" className="nav-cart" aria-haspopup="dialog" aria-controls="product-cart"
+        aria-label={lang === 'fr' ? `Panier de produits (${cartCount})` : `Product cart (${cartCount})`}
+        onClick={() => { setIsMenuOpen(false); openCart(); }}>
+        <svg width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+            <path d="M2 3h3l2.6 12.1a1.6 1.6 0 0 0 1.6 1.3h9.6M6 6h15l-1.8 7H7.5" />
+            <circle cx="9.5" cy="20" r="1.2" /><circle cx="18" cy="20" r="1.2" />
+        </svg>
+        <span aria-hidden="true">{cartCount}</span>
+    </button>;
+
     return (
         <header
             className={`site-header ${mobileStickyState.enabled ? 'mobile-sticky-enabled' : ''}`}
@@ -175,6 +185,7 @@ export default function SiteHeader({ lang, setLang }) {
                             English
                         </button>
                     </div>
+                    {cartButton}
                 </div>
             </div>
 
@@ -189,7 +200,7 @@ export default function SiteHeader({ lang, setLang }) {
                     <button
                         className="menu-toggle"
                         type="button"
-                        aria-label="Toggle navigation menu"
+                        aria-label={lang === 'fr' ? 'Menu de navigation' : 'Navigation menu'}
                         aria-expanded={isMenuOpen}
                         aria-controls="mobile-menu"
                         onClick={() => setIsMenuOpen((open) => !open)}
@@ -245,6 +256,7 @@ export default function SiteHeader({ lang, setLang }) {
                     <Link to="/prices" className={`nav-link ${isActive('/prices')}`}>{t.nav_prices}</Link>
                     <Link to="/products" className={`nav-link ${isActive('/products')}`}>{t.nav_products}</Link>
                     <Link to="/order" className={`nav-link ${isActive('/order')}`}>{t.nav_order}</Link>
+                    {cartButton}
                 </div>
             </nav>
         </header>

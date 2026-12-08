@@ -222,3 +222,4 @@ html::before {
     margin-bottom: 8px;
   }
 }
+.boxed-footer-logo { max-width: 100%; object-fit: contain; }
