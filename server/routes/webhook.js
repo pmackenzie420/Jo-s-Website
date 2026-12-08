@@ -42,6 +42,7 @@ const registerWebhookRoutes = (app, deps) => {
                 }
             } catch (err) {
                 logError('Error finalizing order from webhook', err);
+                return res.status(500).json({ error: 'Payment processing failed' });
             }
         } else if (event.type === 'checkout.session.expired') {
             const session = event.data.object;
@@ -58,7 +59,7 @@ const registerWebhookRoutes = (app, deps) => {
                     releaseStatus = releaseResult?.status || 'unknown';
                 } catch (err) {
                     logError(`Failed to release expired reservation for order ${orderId}`, err);
-                    releaseStatus = 'error';
+                    return res.status(500).json({ error: 'Reservation release failed' });
                 }
             }
             if (typeof recordPaymentEvent === 'function') {

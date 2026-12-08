@@ -17,7 +17,8 @@ const { getPaymentDetails, getOrderSummary, isLambName } = require('./pricing');
 const { verifyCheckoutEmail } = require('./email-verification');
 const { EMAIL_TYPES, sendTrackedEmailMessage } = require('./email-ops');
 const { recordOrderEvent } = require('./audit-ops');
-const { logWarn } = require('../utils/logger');
+const { claimConfirmation, saveConfirmationMessage, persistConfirmationRequest, settleConfirmation } = require('./confirmation-outbox');
+const { logWarn, logError } = require('../utils/logger');
 
 const RESEND_API_KEY = process.env.RESEND_API_KEY;
 const EMAIL_FROM = process.env.EMAIL_FROM;
@@ -385,7 +386,7 @@ const normalizeResendTags = (tags) => {
     return normalized.length > 0 ? normalized : undefined;
 };
 
-const sendEmailMessage = async ({ to, subject, text, html, attachments, csv, filename, replyTo, from, headers, tags, idempotencyKey }) => {
+const sendEmailMessage = async ({ to, subject, text, html, attachments, csv, filename, replyTo, from, headers, tags, idempotencyKey, beforeProviderRequest }) => {
     if (!RESEND_API_KEY) {
         throw new Error('Email provider API key is not configured.');
     }
@@ -443,7 +444,9 @@ const sendEmailMessage = async ({ to, subject, text, html, attachments, csv, fil
                 attemptResponse = await fetchWithTimeout('https://api.resend.com/emails', {
                     method: 'POST',
                     headers: requestHeaders,
-                    body: JSON.stringify(payload)
+                    body: beforeProviderRequest
+                        ? await beforeProviderRequest(JSON.stringify(payload))
+                        : JSON.stringify(payload)
                 }, RESEND_REQUEST_TIMEOUT_MS);
             } catch (err) {
                 if (attempt >= RESEND_MAX_SEND_ATTEMPTS) {
@@ -494,107 +497,111 @@ const sendEmailMessage = async ({ to, subject, text, html, attachments, csv, fil
     }
 };
 
-const sendOrderConfirmationEmail = async (orderId, options = {}) => {
-    if (!RESEND_API_KEY || !EMAIL_FROM) {
-        return { skipped: 'not_configured' };
-    }
-
+const deliverOrderConfirmation = async (orderId, options, job) => {
     const summary = await getOrderSummary(orderId);
-    if (!summary) {
-        return { skipped: 'missing_order' };
-    }
+    if (!summary) return { skipped: 'missing_order' };
 
     const { order, items } = summary;
-    if (!order.customer_email) {
-        return { skipped: 'missing_email' };
-    }
-
-    const status = String(order.status || '').toLowerCase();
-    if (!PAID_STATUSES.has(status)) {
+    if (!PAID_STATUSES.has(String(order.status || '').toLowerCase())) {
         return { skipped: 'not_paid' };
     }
+    if (job && order.confirmation_email_sent_at) return { skipped: 'already_sent' };
+    if (!order.customer_email) return { skipped: 'missing_email' };
 
-    const force = options?.force === true;
-    const previousConfirmationSentAt = order.confirmation_email_sent_at || null;
-    if (!force) {
-        const claim = await pool.query(
-            'UPDATE orders SET confirmation_email_sent_at = NOW() WHERE id = $1 AND confirmation_email_sent_at IS NULL RETURNING confirmation_email_sent_at',
-            [orderId]
-        );
-        if (claim.rows.length === 0) {
-            return { skipped: 'already_sent' };
-        }
+    let message = job?.message;
+    if (!message) {
+        const emailPayload = buildOrderConfirmationEmailPayload({ order, items });
+        message = {
+            to: { email: order.customer_email, name: order.customer_name },
+            ...emailPayload,
+            from: formatSender(CONFIRMATION_EMAIL_FROM || EMAIL_FROM),
+            replyTo: CONFIRMATION_EMAIL_REPLY_TO,
+            headers: CONFIRMATION_NO_REPLY_HEADERS,
+            emailType: EMAIL_TYPES.CONFIRMATION,
+            orderIds: [orderId],
+            initiatedBy: options.initiatedBy || 'system',
+            requestId: options.requestId || null,
+            language: order.language,
+            metadata: { order_number: getPublicOrderReference(order) }
+        };
+        if (job) message = await saveConfirmationMessage(pool, job, message);
     }
 
-    const emailPayload = buildOrderConfirmationEmailPayload({ order, items });
+    const result = await sendTrackedEmailMessage({
+        pool,
+        verifyEmail: verifyCheckoutEmail,
+        sendEmailMessage,
+        message,
+        deliveryId: job?.delivery_id,
+        beforeProviderRequest: job ? (body) => persistConfirmationRequest(pool, job, body) : undefined
+    });
+    if (!result.success) {
+        if (job && ['blocked', 'suppressed'].includes(result.status)) {
+            return { skipped: result.status };
+        }
+        throw new Error(result.reason || 'Email send failed.');
+    }
 
+    await pool.query('UPDATE orders SET confirmation_email_sent_at = NOW() WHERE id = $1', [orderId]);
+    await recordOrderEvent(pool, {
+        orderId,
+        eventType: 'confirmation_queued',
+        fromStatus: order.status,
+        toStatus: order.status,
+        actorType: options.actorType || options.initiatedBy || 'system',
+        actorId: options.actorId || 'system',
+        requestId: options.requestId || null,
+        payload: {
+            email_message_id: result.emailMessageId,
+            provider_email_id: result.providerEmailId || null,
+            force: options.force === true,
+            initiated_by: options.initiatedBy || 'system'
+        }
+    });
+    return { sent: true, emailMessageId: result.emailMessageId, providerEmailId: result.providerEmailId };
+};
+
+const processConfirmation = async (job, options = {}) => {
+    // Resend retains idempotency keys for 24 hours. Leave a margin before manual review.
+    if (job.expired) {
+        await settleConfirmation(pool, job, 'manual_review');
+        logWarn('Confirmation retry window expired', { orderId: job.order_id });
+        return { skipped: 'manual_review' };
+    }
+    let result;
     try {
-        const result = await sendTrackedEmailMessage({
-            pool,
-            verifyEmail: verifyCheckoutEmail,
-            sendEmailMessage,
-            message: {
-                to: {
-                    email: order.customer_email,
-                    name: order.customer_name
-                },
-                subject: emailPayload.subject,
-                text: emailPayload.text,
-                html: emailPayload.html,
-                from: CONFIRMATION_EMAIL_FROM,
-                replyTo: CONFIRMATION_EMAIL_REPLY_TO,
-                headers: CONFIRMATION_NO_REPLY_HEADERS,
-                emailType: EMAIL_TYPES.CONFIRMATION,
-                orderIds: [orderId],
-                initiatedBy: options?.initiatedBy || 'system',
-                requestId: String(options?.requestId || '').trim() || null,
-                language: order.language,
-                metadata: {
-                    order_number: getPublicOrderReference(order)
-                }
-            }
-        });
-        if (!result.success) {
-            throw new Error(result.reason || 'Email send failed.');
-        }
-
-        await pool.query(
-            'UPDATE orders SET confirmation_email_sent_at = NOW() WHERE id = $1',
-            [orderId]
-        );
-        await recordOrderEvent(pool, {
-            orderId,
-            eventType: 'confirmation_queued',
-            fromStatus: status,
-            toStatus: status,
-            actorType: String(options?.actorType || options?.initiatedBy || 'system').trim().toLowerCase() || 'system',
-            actorId: String(options?.actorId || options?.initiatedBy || 'system').trim() || 'system',
-            requestId: String(options?.requestId || '').trim() || null,
-            payload: {
-                email_message_id: result.emailMessageId,
-                provider_email_id: result.providerEmailId || null,
-                force,
-                initiated_by: options?.initiatedBy || 'system'
-            }
-        });
-        return {
-            sent: true,
-            emailMessageId: result.emailMessageId,
-            providerEmailId: result.providerEmailId || null
-        };
+        result = await deliverOrderConfirmation(job.order_id, options, job);
     } catch (err) {
-        if (!force || !previousConfirmationSentAt) {
-            await pool.query(
-                'UPDATE orders SET confirmation_email_sent_at = NULL WHERE id = $1',
-                [orderId]
-            );
-        }
+        await settleConfirmation(pool, job, 'retrying', true);
         throw err;
+    }
+    await settleConfirmation(pool, job, result.skipped || 'sent');
+    return result;
+};
+
+const sendOrderConfirmationEmail = async (orderId, options = {}) => {
+    if (!RESEND_API_KEY || !EMAIL_FROM) return { skipped: 'not_configured' };
+    if (options.force) return deliverOrderConfirmation(orderId, options);
+    const job = await claimConfirmation(pool, orderId);
+    return job ? processConfirmation(job, options) : { skipped: 'no_due_confirmation' };
+};
+
+const drainOrderConfirmations = async () => {
+    if (!RESEND_API_KEY || !EMAIL_FROM) return;
+    for (let i = 0; i < 10; i++) {
+        const job = await claimConfirmation(pool);
+        if (!job) break;
+        try {
+            await processConfirmation(job);
+        } catch (err) {
+            logError(`Confirmation delivery failed for order ${job.order_id}`, err);
+        }
     }
 };
 
 module.exports = {
     sendEmailMessage,
     sendOrderConfirmationEmail,
+    drainOrderConfirmations,
     buildOrderConfirmationEmailPayload
 };

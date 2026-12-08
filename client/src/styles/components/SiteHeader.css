@@ -32,6 +32,7 @@
 }
 
 .lang-toggle {
+  margin-left: auto;
   cursor: pointer;
   font-weight: 700;
   user-select: none;

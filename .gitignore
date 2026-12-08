@@ -140,3 +140,7 @@ dist
 # Vite logs files
 vite.config.js.timestamp-*
 vite.config.ts.timestamp-*
+
+# Local customer exports and audit reference documents
+/data_for_the_ai/
+/exports/

@@ -16,6 +16,7 @@ const {
     parseOrderItems
 } = require('./utils/helpers');
 const { logInfo, logError } = require('./utils/logger');
+const { createRequestOriginGuard } = require('./middleware/request-origin');
 const {
     calculateItemPrice,
     isLohmannHenName,
@@ -40,15 +41,14 @@ const {
 } = require('./logic/order-stock');
 const {
     sendOrderConfirmationEmail,
+    drainOrderConfirmations,
     sendEmailMessage
 } = require('./logic/email');
 const {
-    ensureEmailOpsSchema,
     applyEmailWebhookEvent,
     verifyManagedEmailAddress
 } = require('./logic/email-ops');
 const {
-    ensureAuditOpsSchema,
     recordOrderEvent,
     recordAdminAction,
     recordPaymentEvent,
@@ -57,12 +57,6 @@ const {
     recordInventoryEvent,
     recordInventoryEvents
 } = require('./logic/audit-ops');
-const {
-    ensureOrderCustomerSnapshotsSchema
-} = require('./logic/order-customer-snapshots');
-const {
-    ensurePickupDateNotesSchema
-} = require('./logic/pickup');
 const {
     createRateLimiter,
     signAdminSession,
@@ -362,6 +356,7 @@ registerWebhookRoutes(app, {
 });
 
 app.use(express.json({ limit: JSON_BODY_LIMIT }));
+app.use(['/api/admin', '/api/main'], createRequestOriginGuard(isAllowedCorsOrigin));
 app.get('/', (req, res) => res.send('Hen Store API Running 🐔'));
 
 const { handlePickupStockRequest } = registerCatalogRoutes(app, {
@@ -497,40 +492,21 @@ app.use((err, req, res, next) => {
     return res.status(statusCode).json(payload);
 });
 
-const startServer = async () => {
+let confirmationSweepRunning = false;
+const runConfirmationSweep = async () => {
+    if (confirmationSweepRunning) return;
+    confirmationSweepRunning = true;
     try {
-        await ensurePickupDateNotesSchema(pool);
+        await drainOrderConfirmations();
     } catch (err) {
-        logError('Failed to ensure pickup date notes schema', err);
-        process.exitCode = 1;
-        return;
+        logError('Confirmation outbox sweep failed', err);
+    } finally {
+        confirmationSweepRunning = false;
     }
-
-    try {
-        await ensureOrderCustomerSnapshotsSchema(pool);
-    } catch (err) {
-        logError('Failed to ensure order customer snapshot schema', err);
-        process.exitCode = 1;
-        return;
-    }
-
-    try {
-        await ensureAuditOpsSchema(pool);
-    } catch (err) {
-        logError('Failed to ensure audit operations schema', err);
-        process.exitCode = 1;
-        return;
-    }
-
-    try {
-        await ensureEmailOpsSchema(pool);
-    } catch (err) {
-        logError('Failed to ensure email operations schema', err);
-        process.exitCode = 1;
-        return;
-    }
-
-    app.listen(port, () => logInfo(`Server on port ${port}`));
 };
 
-startServer();
+app.listen(port, () => {
+    logInfo(`Server on port ${port}`);
+    setInterval(runConfirmationSweep, 60_000).unref();
+    void runConfirmationSweep();
+});

@@ -146,32 +146,32 @@ export default function SiteHeader({ lang, setLang }) {
             className={`site-header ${mobileStickyState.enabled ? 'mobile-sticky-enabled' : ''}`}
             style={{ '--mobile-sticky-progress': mobileStickyState.progress }}
         >
-            {/* ROW 1: GREEN BAR with Language Selector (Left) */}
+            {/* ROW 1: GREEN BAR with Language Selector (Right) */}
             <div className="green-top-bar">
                 <div className="green-bar-content">
+                    <div className="mobile-contact">
+                        <Link to="/contact" className="mobile-contact-link">
+                            {t.contact}
+                        </Link>
+                    </div>
                     <div className="lang-toggle">
-                        <button
-                            type="button"
-                            onClick={() => setLang('en')}
-                            className={`lang-toggle-button ${lang === 'en' ? 'active' : ''}`}
-                            aria-pressed={lang === 'en'}
-                        >
-                            EN
-                        </button>
-                        {' | '}
                         <button
                             type="button"
                             onClick={() => setLang('fr')}
                             className={`lang-toggle-button ${lang === 'fr' ? 'active' : ''}`}
                             aria-pressed={lang === 'fr'}
                         >
-                            FR
+                            Français
                         </button>
-                    </div>
-                    <div className="mobile-contact">
-                        <Link to="/contact" className="mobile-contact-link">
-                            {t.contact}
-                        </Link>
+                        {' | '}
+                        <button
+                            type="button"
+                            onClick={() => setLang('en')}
+                            className={`lang-toggle-button ${lang === 'en' ? 'active' : ''}`}
+                            aria-pressed={lang === 'en'}
+                        >
+                            English
+                        </button>
                     </div>
                 </div>
             </div>
