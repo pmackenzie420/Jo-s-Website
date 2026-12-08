@@ -37,10 +37,7 @@
 .farm-price small { font-size: 13px; color: var(--color-text-muted); font-weight: 400; }
 .farm-tile p { color: var(--color-text-muted); margin: 6px 0 12px; font-size: 14px; line-height: 1.45; }
 .farm-tile-actions { margin-top: auto; }
-.farm-tile-actions select {
-  display: block; width: 100%; min-height: 40px; padding: 6px 10px; margin-bottom: 8px;
-  border: var(--border-default); border-radius: var(--radius-xs); background: var(--color-white); color: inherit; font-size: 14px;
-}
+.farm-tile-actions select { display: block; width: 100%; margin-bottom: 8px; }
 .farm-buy-row { display: flex; gap: 8px; }
 .shop-add { flex: 1; }
 .farm-announcement { width: 1px; height: 1px; position: absolute; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }

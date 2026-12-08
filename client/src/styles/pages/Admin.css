@@ -350,12 +350,6 @@ body.admin-modal-open .admin-main {
 .admin-input,
 .admin-textarea {
   width: 100%;
-  border-radius: var(--admin-radius);
-  border: 1px solid var(--admin-border);
-  padding: 10px 12px;
-  font-size: 14px;
-  background: var(--admin-surface);
-  color: var(--admin-ink);
 }
 
 .pricing-tier-row {
@@ -417,11 +411,6 @@ body.admin-modal-open .admin-main {
   }
 }
 
-.admin-input:focus,
-.admin-textarea:focus {
-  outline: 2px solid var(--admin-brand-soft);
-  border-color: var(--admin-brand);
-}
 
 .admin-button {
   min-height: 44px;
@@ -504,14 +493,6 @@ body.admin-modal-open .admin-main {
   color: var(--admin-muted);
 }
 
-.admin-create-order .admin-input:focus,
-.admin-create-order .admin-textarea:focus,
-.admin-create-order .admin-input:focus-visible,
-.admin-create-order .admin-textarea:focus-visible {
-  outline: none;
-  border-color: var(--admin-border);
-  box-shadow: none;
-}
 
 .admin-create-order-actions {
   display: flex;
@@ -544,12 +525,6 @@ body.admin-modal-open .admin-main {
   min-width: 180px;
 }
 
-.admin-table .admin-input:focus,
-.admin-table .admin-textarea:focus {
-  outline: none;
-  border-color: var(--admin-border);
-  box-shadow: none;
-}
 
 .export-button {
   background: var(--admin-brand);
@@ -1514,13 +1489,6 @@ body.admin-modal-open .admin-main {
 
 .admin-select {
   width: 100%;
-  min-height: 44px;
-  padding: 10px 12px;
-  border-radius: var(--admin-radius);
-  border: 1px solid var(--admin-border);
-  background: var(--admin-surface);
-  color: var(--admin-ink);
-  font: inherit;
 }
 
 .email-failed-panel {
@@ -2405,11 +2373,7 @@ body.admin-modal-open .admin-main {
     gap: 6px;
   }
 
-  .admin-invoice-price-input {
-    width: 100%;
-    padding: 8px 6px;
-    font-size: 13px;
-  }
+  .admin-invoice-price-input { width: 100%; }
 
   .admin-invoice-summary {
     grid-template-columns: 1fr;
