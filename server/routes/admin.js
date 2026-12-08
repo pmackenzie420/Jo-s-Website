@@ -2642,6 +2642,50 @@ const registerAdminRoutes = (app, deps) => {
         }
     });
 
+    app.get('/api/admin/product-orders', checkAuth, async (req, res) => {
+        try {
+            const result = await pool.query(
+                `SELECT id, customer_name, customer_email, customer_phone, customer_address,
+                        language, items, pickup_location, pickup_date, delivery_preference,
+                        notes, status, created_at, updated_at
+                 FROM product_orders
+                 ORDER BY created_at DESC
+                 LIMIT 250`
+            );
+            return res.json(result.rows);
+        } catch (err) {
+            return sendServerError(res, err, 'Failed to load product order requests');
+        }
+    });
+
+    app.put('/api/admin/product-orders/:id/status', checkAuth, async (req, res) => {
+        const validStatuses = new Set(['pending', 'contacted', 'confirmed', 'completed', 'cancelled']);
+        const status = String(req.body?.status || '').trim().toLowerCase();
+        if (!validStatuses.has(status)) return res.status(400).json({ error: 'Invalid request status.' });
+        try {
+            const result = await pool.query(
+                `UPDATE product_orders SET status = $1, updated_at = NOW()
+                 WHERE id = $2::uuid RETURNING id, status, updated_at`,
+                [status, req.params.id]
+            );
+            if (!result.rows.length) return res.status(404).json({ error: 'Product order request not found.' });
+            const requestMeta = getRequestMetadata(req);
+            await recordAdminAuditAction(pool, {
+                actionType: 'product_order_status_update',
+                targetType: 'product_order',
+                targetId: result.rows[0].id,
+                adminIdentifier: getAdminIdentifier(req),
+                requestId: requestMeta.requestId,
+                after: { status },
+                ip: requestMeta.ip,
+                userAgent: requestMeta.userAgent
+            });
+            return res.json(result.rows[0]);
+        } catch (err) {
+            return sendServerError(res, err, 'Failed to update product order request');
+        }
+    });
+
     app.put('/api/admin/hens/:id', checkAuth, async (req, res) => {
         const { id } = req.params;
         const { stock } = req.body;

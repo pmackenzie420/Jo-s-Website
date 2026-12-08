@@ -9,6 +9,7 @@ import AdminDatesPage from './admin/AdminDatesPage';
 import AdminSearchPage from './admin/AdminSearchPage';
 import AdminEmailPage from './admin/AdminEmailPage';
 import AdminPricingPage from './admin/AdminPricingPage';
+import AdminProductOrdersPage from './admin/AdminProductOrdersPage';
 import AdminCreateOrderPage from './admin/AdminCreateOrderPage';
 import AdminCustomerModal from './admin/AdminCustomerModal';
 import AdminPickupModal from './admin/AdminPickupModal';
@@ -372,6 +373,7 @@ export default function Admin() {
             />
           )}
           {activeTab === 'pricing' && <AdminPricingPage adminLanguage={adminLanguage} />}
+          {activeTab === 'productOrders' && <AdminProductOrdersPage adminLanguage={adminLanguage} />}
         </main>
 
         {AdminChickenEasterEgg && (

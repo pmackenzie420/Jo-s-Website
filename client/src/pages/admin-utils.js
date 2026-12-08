@@ -30,7 +30,8 @@ const TAB_KEYS = [
   { key: 'create',  i18nKey: 'tab.create' },
   { key: 'search',  i18nKey: 'tab.search' },
   { key: 'email',   i18nKey: 'tab.email' },
-  { key: 'pricing', i18nKey: 'tab.pricing' }
+  { key: 'pricing', i18nKey: 'tab.pricing' },
+  { key: 'productOrders', i18nKey: 'tab.productOrders' }
 ];
 
 const getTabConfig = (lang) =>

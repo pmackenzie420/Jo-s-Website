@@ -16,7 +16,7 @@
       "dest": "/"
     },
     {
-      "src": "^/(prices|products|contact|privacy|order|checkout|success|admin)/+$",
+      "src": "^/(prices|products|products/checkout|contact|privacy|order|checkout|success|admin)/+$",
       "status": 308,
       "dest": "/$1"
     },
@@ -31,7 +31,7 @@
       "handle": "filesystem"
     },
     {
-      "src": "^/(prices|products|contact|privacy|order|checkout|success|admin)$",
+      "src": "^/(prices|products|products/checkout|contact|privacy|order|checkout|success|admin)$",
       "dest": "/index.html"
     }
   ]

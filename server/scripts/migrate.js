@@ -38,7 +38,10 @@ const migrations = [
              ON CONFLICT (setting_key) DO NOTHING`,
             [JSON.stringify(DEFAULT_PRICING_RULES)]
         );
-    }]
+    }],
+    ['004-product-orders', (client) => client.query(
+        readFileSync(path.join(__dirname, '../migrations/product-orders.sql'), 'utf8')
+    )]
 ];
 
 const migrate = async (client) => {

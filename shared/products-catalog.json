@@ -1,0 +1,83 @@
+{
+  "products": [
+    {
+      "sku": "farm-whole-chicken",
+      "category": "meat",
+      "title": { "en": "Whole chicken", "fr": "Poulet entier" },
+      "description": {
+        "en": "Sample listing. Farm-raised chicken prepared for local pickup; final availability and price are confirmed by the farm.",
+        "fr": "Exemple de produit. Poulet élevé à la ferme et préparé pour le ramassage local; la disponibilité et le prix définitifs seront confirmés par la ferme."
+      },
+      "image": "/photos/sample-fresh-meat.jpg",
+      "sampleUnitCents": 2500,
+      "unit": { "en": "each", "fr": "ch." },
+      "fulfillment": "pickup"
+    },
+    {
+      "sku": "farm-chicken-pack",
+      "category": "meat",
+      "title": { "en": "Family chicken pack", "fr": "Paquet familial de poulet" },
+      "description": {
+        "en": "Sample listing. A mix of farm chicken cuts, available by local pickup when offered.",
+        "fr": "Exemple de produit. Assortiment de coupes de poulet de la ferme, offert pour le ramassage local selon la disponibilité."
+      },
+      "image": "/photos/sample-fresh-meat.jpg",
+      "sampleUnitCents": 3200,
+      "unit": { "en": "pack", "fr": "paquet" },
+      "fulfillment": "pickup"
+    },
+    {
+      "sku": "farm-chicken-breast",
+      "category": "meat",
+      "title": { "en": "Chicken breast pack", "fr": "Paquet de poitrines de poulet" },
+      "description": {
+        "en": "Sample listing. Final cut, weight, and price are confirmed before an order is accepted.",
+        "fr": "Exemple de produit. La coupe, le poids et le prix définitifs seront confirmés avant l’acceptation de la commande."
+      },
+      "image": "/photos/sample-fresh-meat.jpg",
+      "sampleUnitCents": 1800,
+      "unit": { "en": "pack", "fr": "paquet" },
+      "fulfillment": "pickup"
+    },
+    {
+      "sku": "soulard-chicken-shirt",
+      "category": "merch",
+      "title": { "en": "Chicken farm T-shirt", "fr": "T-shirt de la ferme" },
+      "description": {
+        "en": "Sample design on a comfortable cotton tee. Choose a size and tell us your preferred colour.",
+        "fr": "Modèle d’exemple sur un t-shirt en coton confortable. Choisissez une taille et indiquez votre couleur préférée."
+      },
+      "image": "/photos/sample-farm-merch.jpg",
+      "sampleUnitCents": 2800,
+      "unit": { "en": "each", "fr": "ch." },
+      "fulfillment": "to-confirm",
+      "options": { "en": ["S", "M", "L", "XL"], "fr": ["P", "M", "G", "TG"] }
+    },
+    {
+      "sku": "soulard-chicken-cap",
+      "category": "merch",
+      "title": { "en": "Farm cap", "fr": "Casquette de la ferme" },
+      "description": {
+        "en": "Sample embroidered-style farm cap. Shipping or pickup details will be confirmed with you.",
+        "fr": "Casquette de la ferme brodée, modèle d’exemple. Les détails de livraison ou de ramassage seront confirmés avec vous."
+      },
+      "image": "/photos/sample-farm-merch.jpg",
+      "sampleUnitCents": 2400,
+      "unit": { "en": "each", "fr": "ch." },
+      "fulfillment": "to-confirm"
+    },
+    {
+      "sku": "soulard-chicken-tote",
+      "category": "merch",
+      "title": { "en": "Farm tote bag", "fr": "Sac fourre-tout de la ferme" },
+      "description": {
+        "en": "Sample reusable canvas bag. Tell us what you would like; final details are confirmed by the farm.",
+        "fr": "Sac réutilisable en toile, modèle d’exemple. Indiquez-nous ce qui vous intéresse; la ferme confirmera les détails."
+      },
+      "image": "/photos/sample-farm-merch.jpg",
+      "sampleUnitCents": 1800,
+      "unit": { "en": "each", "fr": "ch." },
+      "fulfillment": "to-confirm"
+    }
+  ]
+}

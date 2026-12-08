@@ -15,6 +15,11 @@ const fetchAdminPricingRules = () => axios.get(`${API_URL}/admin/pricing-rules`,
 const updateAdminPricingRules = (rules) =>
   axios.put(`${API_URL}/admin/pricing-rules`, { rules }, withAuth);
 
+const fetchAdminProductOrders = () => axios.get(`${API_URL}/admin/product-orders`, withAuth);
+
+const updateAdminProductOrderStatus = (id, status) =>
+  axios.put(`${API_URL}/admin/product-orders/${encodeURIComponent(id)}/status`, { status }, withAuth);
+
 const fetchOrdersPage = ({ limit = 500, offset = 0 } = {}) =>
   axios.get(`${API_URL}/admin/orders-page`, { ...withAuth, params: { limit, offset } });
 
@@ -81,6 +86,8 @@ export {
   fetchAdminMeta,
   fetchAdminPricingRules,
   updateAdminPricingRules,
+  fetchAdminProductOrders,
+  updateAdminProductOrderStatus,
   fetchOrdersPage,
   updatePickupStock,
   addPickupDate,

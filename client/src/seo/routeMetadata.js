@@ -41,6 +41,11 @@ const ROUTE_METADATA = {
       description: 'Les prochains produits de la ferme, dont des viandes fraîches et des articles inspirés des poules.'
     }
   },
+  '/products/checkout': {
+    robots: 'noindex, nofollow',
+    en: { title: `Order request | ${SITE_NAME}`, description: 'Send an unpaid product order request to the farm.' },
+    fr: { title: `Demande de commande | ${SITE_NAME}`, description: 'Envoyez une demande de commande sans paiement à la ferme.' }
+  },
   '/contact': {
     robots: 'index, follow',
     en: {

@@ -2578,3 +2578,10 @@ body.admin-modal-open .admin-main {
     display: none;
   }
 }
+.product-request-card { display: grid; gap: 12px; }
+.product-request-card small { color: var(--color-text-muted); }
+.product-request-status { display: grid; gap: 4px; min-width: 140px; font-size: 12px; font-weight: 700; }
+.product-request-contact { display: flex; flex-wrap: wrap; gap: 8px 18px; font-size: 14px; }
+.product-request-contact a { color: var(--color-accent); }
+.product-request-items { display: grid; gap: 5px; margin: 0; padding-left: 20px; }
+.product-request-card > p { margin: 0; }

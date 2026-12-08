@@ -7,6 +7,7 @@ const ADMIN_STRINGS = {
   'tab.search':             { en: 'Search',          fr: 'Recherche' },
   'tab.email':              { en: 'Email',           fr: 'Courriel' },
   'tab.pricing':            { en: 'Prices',          fr: 'Prix' },
+  'tab.productOrders':      { en: 'Product Requests', fr: 'Demandes de produits' },
 
   'pricing.title':          { en: 'Price list settings', fr: 'Tarifs' },
   'pricing.note':           { en: 'Changes affect new quotes and orders. Existing orders keep their saved prices.', fr: 'Les changements touchent les nouveaux devis et commandes. Les commandes existantes gardent leurs prix enregistrés.' },
