@@ -1,11 +1,10 @@
 import { useEffect, useMemo, useState } from 'react';
-import { Link, useNavigate } from 'react-router-dom';
+import { Link } from 'react-router-dom';
 import axios from 'axios';
-import PRODUCT_CATALOG from '../../../shared/products-catalog.json';
+import { cartItems, CART_KEY, readCart } from '../utils/productCart';
 import { API_URL } from '../constants/api';
 import '../styles/pages/ProductCheckout.css';
 
-const CART_KEY = 'farm-product-cart-v1';
 const TEXT = {
   en: {
     title: 'Send an order request', intro: 'We will confirm availability, final pricing, and fulfillment with you. Nothing is charged today.',
@@ -38,13 +37,8 @@ const formatDate = (value, lang) => {
   const date = new Date(`${value}T00:00:00`);
   return Number.isNaN(date.getTime()) ? value : new Intl.DateTimeFormat(lang === 'fr' ? 'fr-CA' : 'en-CA', { dateStyle: 'long' }).format(date);
 };
-const readCart = () => {
-  try { return JSON.parse(sessionStorage.getItem(CART_KEY) || '{}'); } catch { return {}; }
-};
-
 export default function ProductCheckout({ lang }) {
   const t = TEXT[lang] || TEXT.fr;
-  const navigate = useNavigate();
   const [cart] = useState(readCart);
   const [form, setForm] = useState({ name: '', email: '', phone: '', address: '', notes: '', pickupLocation: '', pickupDate: '', deliveryPreference: '' });
   const [dates, setDates] = useState([]);
@@ -52,9 +46,7 @@ export default function ProductCheckout({ lang }) {
   const [error, setError] = useState('');
   const [submitting, setSubmitting] = useState(false);
   const [reference, setReference] = useState('');
-  const items = useMemo(() => PRODUCT_CATALOG.products
-    .filter((product) => Number(cart[product.sku]?.qty) > 0)
-    .map((product) => ({ ...product, qty: Number(cart[product.sku].qty), option: cart[product.sku].option || '' })), [cart]);
+  const items = useMemo(() => cartItems(cart, lang), [cart, lang]);
   const hasMeat = items.some((item) => item.category === 'meat');
   const subtotal = items.reduce((sum, item) => sum + item.sampleUnitCents * item.qty, 0);
 
@@ -144,7 +136,7 @@ export default function ProductCheckout({ lang }) {
           {error && <p className="product-request-error" role="alert">{error}</p>}
           <button className="shop-checkout-button" type="submit" disabled={submitting}>{submitting ? t.submitting : t.submit}</button>
         </form>
-        <aside className="product-checkout-summary"><h2>{t.summary}</h2>{items.map((item) => <div className="product-checkout-line" key={item.sku}><span>{item.qty} × {item.title[lang] || item.title.en}{item.option ? ` (${item.option})` : ''}</span><strong>${((item.sampleUnitCents * item.qty) / 100).toFixed(2)}</strong></div>)}<div className="product-checkout-total"><span>{t.subtotal}</span><strong>${(subtotal / 100).toFixed(2)}</strong></div></aside>
+        <aside className="product-checkout-summary"><h2>{t.summary}</h2>{items.map((item) => <div className="product-checkout-line" key={item.key}><span>{item.qty} × {item.title[lang] || item.title.en}{item.option ? ` (${item.option})` : ''}</span><strong>${((item.sampleUnitCents * item.qty) / 100).toFixed(2)}</strong></div>)}<div className="product-checkout-total"><span>{t.subtotal}</span><strong>${(subtotal / 100).toFixed(2)}</strong></div></aside>
       </div>
     </main>
   );

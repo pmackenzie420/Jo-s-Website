@@ -8,7 +8,7 @@
         "en": "A whole bird for roasting. Ask us about the weight you’d like.",
         "fr": "Un poulet à rôtir. Indiquez-nous le poids souhaité."
       },
-      "image": "/photos/sample-fresh-meat.jpg",
+      "image": "/photos/shop/whole-chicken.webp",
       "sampleUnitCents": 2500,
       "unit": { "en": "each", "fr": "ch." },
       "fulfillment": "pickup"
@@ -21,7 +21,7 @@
         "en": "A mix of cuts for the barbecue or roasting pan.",
         "fr": "Un assortiment de morceaux pour le barbecue ou la rôtissoire."
       },
-      "image": "/photos/sample-fresh-meat.jpg",
+      "image": "/photos/shop/family-pack.webp",
       "sampleUnitCents": 3200,
       "unit": { "en": "pack", "fr": "paquet" },
       "fulfillment": "pickup"
@@ -34,7 +34,7 @@
         "en": "Breast portions for the skillet or grill.",
         "fr": "Des portions de poitrine à cuire à la poêle ou sur le gril."
       },
-      "image": "/photos/sample-fresh-meat.jpg",
+      "image": "/photos/shop/chicken-breast.webp",
       "sampleUnitCents": 1800,
       "unit": { "en": "pack", "fr": "paquet" },
       "fulfillment": "pickup"
@@ -47,7 +47,7 @@
         "en": "A cotton tee with a small hen on the chest.",
         "fr": "Un t-shirt en coton avec une petite poule sur la poitrine."
       },
-      "image": "/photos/sample-farm-merch.jpg",
+      "image": "/photos/shop/hen-tee.webp",
       "sampleUnitCents": 2800,
       "unit": { "en": "each", "fr": "ch." },
       "fulfillment": "to-confirm",
@@ -61,7 +61,7 @@
         "en": "A plain canvas cap with a curved brim.",
         "fr": "Une casquette en toile unie à visière courbée."
       },
-      "image": "/photos/sample-farm-merch.jpg",
+      "image": "/photos/shop/farm-cap.webp",
       "sampleUnitCents": 2400,
       "unit": { "en": "each", "fr": "ch." },
       "fulfillment": "to-confirm"
@@ -74,7 +74,7 @@
         "en": "A reusable canvas bag for market days.",
         "fr": "Un sac en toile réutilisable pour les jours de marché."
       },
-      "image": "/photos/sample-farm-merch.jpg",
+      "image": "/photos/shop/market-tote.webp",
       "sampleUnitCents": 1800,
       "unit": { "en": "each", "fr": "ch." },
       "fulfillment": "to-confirm"
