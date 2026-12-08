@@ -30,6 +30,58 @@ const ROUTE_METADATA = {
         'Consultez la liste de prix 2026 pour les poules pretes a pondre, les poussins a chair Ross et les depots pour agneaux vivants.'
     }
   },
+  '/faq/laying-hens': {
+    robots: 'index, follow',
+    en: {
+      title: `Laying Hens for Sale in Bristol and Hemmingford, QC | ${SITE_NAME}`,
+      description:
+        'Looking to buy laying hens near Bristol and Hemmingford? Les Fermes Soulard answers your common questions about breeds, age, availability, and how to order.'
+    },
+    fr: {
+      title: `Poules pondeuses à vendre près de Bristol et Hemmingford, QC | ${SITE_NAME}`,
+      description:
+        "Vous cherchez des poules pondeuses près de Bristol et Hemmingford? Les Fermes Soulard répond à vos questions sur les races, l'âge, la disponibilité et comment commander."
+    }
+  },
+  '/faq/day-old-chicks': {
+    robots: 'index, follow',
+    en: {
+      title: `Day-Old Chicks for Sale in Bristol and Hemmingford, QC | ${SITE_NAME}`,
+      description:
+        'Buying day-old chicks near Bristol and Hemmingford, QC? Les Fermes Soulard answers your common questions about breeds, availability, minimum orders, and pickup.'
+    },
+    fr: {
+      title: `Poussins d'un jour à vendre près de Bristol et Hemmingford, QC | ${SITE_NAME}`,
+      description:
+        "Achetez des poussins d'un jour près de Bristol et Hemmingford. Les Fermes Soulard répond à vos questions sur les races, la disponibilité, les commandes minimales et le ramassage."
+    }
+  },
+  '/faq/lambs': {
+    robots: 'index, follow',
+    en: {
+      title: `Lambs for Sale in Bristol and Hemmingford, QC | ${SITE_NAME}`,
+      description:
+        'Looking to buy lambs near Bristol and Hemmingford, QC? Les Fermes Soulard answers your common questions about breeds, availability, deposits, and pickup.'
+    },
+    fr: {
+      title: `Agneaux à vendre près de Bristol et Hemmingford, QC | ${SITE_NAME}`,
+      description:
+        "Vous cherchez des agneaux à vendre près de Bristol et Hemmingford? Les Fermes Soulard répond à vos questions sur les races, la disponibilité, les dépôts et le ramassage."
+    }
+  },
+  '/poules-pondeuses': {
+    robots: 'noindex, nofollow',
+    en: {
+      title: `Laying Hens FAQ | ${SITE_NAME}`,
+      description:
+        'Draft FAQ page for laying-hen information from Les Fermes Soulard.'
+    },
+    fr: {
+      title: `FAQ Poules Pondeuses | ${SITE_NAME}`,
+      description:
+        'Page FAQ brouillon pour les informations sur les poules pondeuses de Les Fermes Soulard.'
+    }
+  },
   '/contact': {
     robots: 'index, follow',
     en: {

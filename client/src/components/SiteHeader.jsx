@@ -10,6 +10,10 @@ const contentMap = {
         nav_home: "HOME",
         nav_prices: "PRICE LIST",
         nav_order: "ORDER ONLINE",
+        nav_faq: "FAQ",
+        nav_faq_hens: "Laying Hens",
+        nav_faq_chicks: "Day-Old Chicks",
+        nav_faq_lambs: "Lambs",
         contact: "Contact us",
     },
     fr: {
@@ -17,6 +21,10 @@ const contentMap = {
         nav_home: "ACCUEIL",
         nav_prices: "LISTE DE PRIX",
         nav_order: "COMMANDER",
+        nav_faq: "FAQ",
+        nav_faq_hens: "Poules pondeuses",
+        nav_faq_chicks: "Poussins d'un jour",
+        nav_faq_lambs: "Agneaux",
         contact: "Contactez-nous",
     }
 };
@@ -29,6 +37,7 @@ export default function SiteHeader({ lang, setLang }) {
     const t = contentMap[lang];
     const location = useLocation();
     const [isMenuOpen, setIsMenuOpen] = useState(false);
+    const [isFaqOpen, setIsFaqOpen] = useState(false);
     const [mobileStickyState, setMobileStickyState] = useState({
         enabled: true,
         progress: 0
@@ -131,14 +140,17 @@ export default function SiteHeader({ lang, setLang }) {
     useEffect(() => {
         if (!mobileStickyState.enabled) {
             setIsMenuOpen(false);
+            setIsFaqOpen(false);
         }
     }, [mobileStickyState.enabled]);
 
     // Check if link is active
     const isActive = (path) => location.pathname === path ? 'active' : '';
+    const isFaqActive = location.pathname.startsWith('/faq');
 
     const handleNavClick = () => {
         setIsMenuOpen(false);
+        setIsFaqOpen(false);
     };
 
     return (
@@ -232,6 +244,25 @@ export default function SiteHeader({ lang, setLang }) {
                     <Link to="/" className={`nav-link mobile-nav-link ${isActive('/')}`} onClick={handleNavClick}>{t.nav_home}</Link>
                     <Link to="/prices" className={`nav-link mobile-nav-link ${isActive('/prices')}`} onClick={handleNavClick}>{t.nav_prices}</Link>
                     <Link to="/order" className={`nav-link mobile-nav-link ${isActive('/order')}`} onClick={handleNavClick}>{t.nav_order}</Link>
+                    <div className="mobile-faq-group">
+                        <button
+                            type="button"
+                            aria-expanded={isFaqOpen}
+                            aria-controls="mobile-faq-links"
+                            className={`nav-link mobile-nav-link mobile-faq-trigger ${isFaqActive ? 'active' : ''}`}
+                            onClick={() => setIsFaqOpen((o) => !o)}
+                        >
+                            {t.nav_faq}
+                            <span className={`mobile-faq-arrow${isFaqOpen ? ' open' : ''}`} aria-hidden="true">›</span>
+                        </button>
+                        {isFaqOpen && (
+                            <div id="mobile-faq-links" className="mobile-faq-sub">
+                                <Link to="/faq/laying-hens" className={`nav-link mobile-nav-link mobile-faq-sub-link ${isActive('/faq/laying-hens')}`} onClick={handleNavClick}>{t.nav_faq_hens}</Link>
+                                <Link to="/faq/day-old-chicks" className={`nav-link mobile-nav-link mobile-faq-sub-link ${isActive('/faq/day-old-chicks')}`} onClick={handleNavClick}>{t.nav_faq_chicks}</Link>
+                                <Link to="/faq/lambs" className={`nav-link mobile-nav-link mobile-faq-sub-link ${isActive('/faq/lambs')}`} onClick={handleNavClick}>{t.nav_faq_lambs}</Link>
+                            </div>
+                        )}
+                    </div>
                 </nav>
             </div>
 
@@ -241,6 +272,18 @@ export default function SiteHeader({ lang, setLang }) {
                     <Link to="/" className={`nav-link ${isActive('/')}`}>{t.nav_home}</Link>
                     <Link to="/prices" className={`nav-link ${isActive('/prices')}`}>{t.nav_prices}</Link>
                     <Link to="/order" className={`nav-link ${isActive('/order')}`}>{t.nav_order}</Link>
+                    <div className="nav-dropdown" onKeyDown={(event) => {
+                        if (event.key === 'Escape') setIsFaqOpen(false);
+                    }}>
+                        <button type="button" aria-expanded={isFaqOpen} aria-controls="desktop-faq-links" onClick={() => setIsFaqOpen((open) => !open)} className={`nav-link nav-dropdown-trigger ${isFaqActive ? 'active' : ''}`}>
+                            {t.nav_faq}
+                        </button>
+                        <div id="desktop-faq-links" className={`nav-dropdown-menu${isFaqOpen ? ' open' : ''}`}>
+                            <Link to="/faq/laying-hens" className={`nav-dropdown-item ${isActive('/faq/laying-hens')}`} onClick={handleNavClick}>{t.nav_faq_hens}</Link>
+                            <Link to="/faq/day-old-chicks" className={`nav-dropdown-item ${isActive('/faq/day-old-chicks')}`} onClick={handleNavClick}>{t.nav_faq_chicks}</Link>
+                            <Link to="/faq/lambs" className={`nav-dropdown-item ${isActive('/faq/lambs')}`} onClick={handleNavClick}>{t.nav_faq_lambs}</Link>
+                        </div>
+                    </div>
                 </div>
             </nav>
         </header>

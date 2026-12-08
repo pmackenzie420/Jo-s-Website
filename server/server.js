@@ -16,6 +16,7 @@ const {
     parseOrderItems
 } = require('./utils/helpers');
 const { logInfo, logError } = require('./utils/logger');
+const { createRequestOriginGuard } = require('./middleware/request-origin');
 const {
     calculateItemPrice,
     isLohmannHenName,
@@ -362,6 +363,7 @@ registerWebhookRoutes(app, {
 });
 
 app.use(express.json({ limit: JSON_BODY_LIMIT }));
+app.use(['/api/admin', '/api/main'], createRequestOriginGuard(isAllowedCorsOrigin));
 app.get('/', (req, res) => res.send('Hen Store API Running 🐔'));
 
 const { handlePickupStockRequest } = registerCatalogRoutes(app, {

@@ -25,6 +25,27 @@ const createMockRes = () => {
     return res;
 };
 
+for (const type of ['checkout.session.completed', 'checkout.session.expired']) {
+    test(`${type} returns a retryable error when database processing fails`, async () => {
+        const handlers = {};
+        const app = { post: (path, ...steps) => { handlers[path] = steps.at(-1); } };
+        const fail = async () => { throw new Error('database unavailable'); };
+        registerWebhookRoutes(app, {
+            stripe: { webhooks: { constructEvent: (body) => body } },
+            webhookSecret: 'test',
+            finalizeOrderFromSession: fail,
+            releaseReservedOrder: fail
+        });
+        const res = createMockRes();
+        await handlers['/api/webhook']({
+            headers: { 'stripe-signature': 'test' },
+            body: { type, data: { object: { id: 'cs_test', metadata: { order_id: 'order-1' } } } }
+        }, res);
+        assert.equal(res.statusCode, 500);
+        assert.notDeepEqual(res.body, { received: true });
+    });
+}
+
 test('webhook route finalizes completed sessions and releases expired reservations', async () => {
     const routeHandlers = {};
     const app = {
