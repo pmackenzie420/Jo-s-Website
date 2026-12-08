@@ -115,7 +115,7 @@ export default function ProductCheckout({ lang }) {
   return (
     <main className="product-checkout-page">
       <Link className="product-checkout-back" to="/products">← {t.back}</Link>
-      <header className="product-checkout-header"><span className="products-eyebrow">LES FERMES SOULARD</span><h1>{t.title}</h1><p>{t.intro}</p></header>
+      <header className="product-checkout-header"><h1>{t.title}</h1><p>{t.intro}</p></header>
       <div className="product-checkout-layout">
         <form className="product-request-form" onSubmit={submit}>
           <section className="product-form-section">
@@ -129,7 +129,7 @@ export default function ProductCheckout({ lang }) {
           </section>
           {hasMeat && (
             <section className="product-form-section">
-              <h2>{t.pickupTitle}</h2><p>{t.meat && (lang === 'en' ? 'Fresh meat is not shipped.' : 'La viande fraîche n’est pas expédiée.')}</p>
+              <h2>{t.pickupTitle}</h2>
               <div className="product-form-grid">
                 <label>{t.location}<select required value={form.pickupLocation} onChange={(event) => { update('pickupLocation', event.target.value); update('pickupDate', ''); }}><option value="">{t.choose}</option>{locationOptions.map((option) => <option value={option.value} key={option.value}>{option.label}</option>)}</select></label>
                 <label>{t.date}<select required disabled={!form.pickupLocation || datesLoading || !dates.length} value={form.pickupDate} onChange={(event) => update('pickupDate', event.target.value)}><option value="">{!form.pickupLocation ? t.choose : datesLoading ? t.loading : !dates.length ? t.noDates : t.choose}</option>{dates.map((date) => <option value={date} key={date}>{formatDate(date, lang)}</option>)}</select></label>
@@ -144,7 +144,7 @@ export default function ProductCheckout({ lang }) {
           {error && <p className="product-request-error" role="alert">{error}</p>}
           <button className="shop-checkout-button" type="submit" disabled={submitting}>{submitting ? t.submitting : t.submit}</button>
         </form>
-        <aside className="product-checkout-summary"><h2>{t.summary}</h2>{items.map((item) => <div className="product-checkout-line" key={item.sku}><span>{item.qty} × {item.title[lang] || item.title.en}{item.option ? ` (${item.option})` : ''}</span><strong>${((item.sampleUnitCents * item.qty) / 100).toFixed(2)}</strong></div>)}<div className="product-checkout-total"><span>{t.subtotal}</span><strong>${(subtotal / 100).toFixed(2)}</strong></div><p>{t.noCharge}</p></aside>
+        <aside className="product-checkout-summary"><h2>{t.summary}</h2>{items.map((item) => <div className="product-checkout-line" key={item.sku}><span>{item.qty} × {item.title[lang] || item.title.en}{item.option ? ` (${item.option})` : ''}</span><strong>${((item.sampleUnitCents * item.qty) / 100).toFixed(2)}</strong></div>)}<div className="product-checkout-total"><span>{t.subtotal}</span><strong>${(subtotal / 100).toFixed(2)}</strong></div></aside>
       </div>
     </main>
   );
