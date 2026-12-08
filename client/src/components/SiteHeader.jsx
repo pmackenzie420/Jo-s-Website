@@ -9,6 +9,7 @@ const contentMap = {
         alert: "Reservation required for any purchase.",
         nav_home: "HOME",
         nav_prices: "PRICE LIST",
+        nav_products: "PRODUCTS",
         nav_order: "ORDER ONLINE",
         contact: "Contact us",
     },
@@ -16,6 +17,7 @@ const contentMap = {
         alert: "Réservation nécessaire pour tout achat.",
         nav_home: "ACCUEIL",
         nav_prices: "LISTE DE PRIX",
+        nav_products: "PRODUITS",
         nav_order: "COMMANDER",
         contact: "Contactez-nous",
     }
@@ -231,6 +233,7 @@ export default function SiteHeader({ lang, setLang }) {
                 <nav className="mobile-nav-links">
                     <Link to="/" className={`nav-link mobile-nav-link ${isActive('/')}`} onClick={handleNavClick}>{t.nav_home}</Link>
                     <Link to="/prices" className={`nav-link mobile-nav-link ${isActive('/prices')}`} onClick={handleNavClick}>{t.nav_prices}</Link>
+                    <Link to="/products" className={`nav-link mobile-nav-link ${isActive('/products')}`} onClick={handleNavClick}>{t.nav_products}</Link>
                     <Link to="/order" className={`nav-link mobile-nav-link ${isActive('/order')}`} onClick={handleNavClick}>{t.nav_order}</Link>
                 </nav>
             </div>
@@ -240,6 +243,7 @@ export default function SiteHeader({ lang, setLang }) {
                 <div className="brown-nav-content">
                     <Link to="/" className={`nav-link ${isActive('/')}`}>{t.nav_home}</Link>
                     <Link to="/prices" className={`nav-link ${isActive('/prices')}`}>{t.nav_prices}</Link>
+                    <Link to="/products" className={`nav-link ${isActive('/products')}`}>{t.nav_products}</Link>
                     <Link to="/order" className={`nav-link ${isActive('/order')}`}>{t.nav_order}</Link>
                 </div>
             </nav>

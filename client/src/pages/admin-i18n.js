@@ -6,6 +6,22 @@ const ADMIN_STRINGS = {
   'tab.create':             { en: 'Create Order',    fr: 'Créer commande' },
   'tab.search':             { en: 'Search',          fr: 'Recherche' },
   'tab.email':              { en: 'Email',           fr: 'Courriel' },
+  'tab.pricing':            { en: 'Prices',          fr: 'Prix' },
+
+  'pricing.title':          { en: 'Price list settings', fr: 'Tarifs' },
+  'pricing.note':           { en: 'Changes affect new quotes and orders. Existing orders keep their saved prices.', fr: 'Les changements touchent les nouveaux devis et commandes. Les commandes existantes gardent leurs prix enregistrés.' },
+  'pricing.loading':        { en: 'Loading prices...', fr: 'Chargement des prix...' },
+  'pricing.loadError':      { en: 'Could not load prices.', fr: 'Impossible de charger les prix.' },
+  'pricing.previewReadOnly': { en: 'The current backend does not support price editing yet. These are the saved defaults; changes cannot be saved in this preview.', fr: 'Le serveur actuel ne permet pas encore de modifier les prix. Voici les tarifs par défaut; les changements ne peuvent pas être enregistrés dans cet aperçu.' },
+  'pricing.saveError':      { en: 'Could not save prices.', fr: 'Impossible d’enregistrer les prix.' },
+  'pricing.saved':          { en: 'Prices saved.', fr: 'Prix enregistrés.' },
+  'pricing.saving':         { en: 'Saving...', fr: 'Enregistrement...' },
+  'pricing.save':           { en: 'Save prices', fr: 'Enregistrer les prix' },
+  'pricing.addTier':        { en: 'Add quantity tier', fr: 'Ajouter un palier' },
+  'pricing.removeTier':     { en: 'Remove quantity tier', fr: 'Supprimer le palier' },
+  'pricing.publicLabel':    { en: 'Quantity', fr: 'Quantité' },
+  'pricing.minimumQuantity': { en: 'Starts at', fr: 'À partir de' },
+  'pricing.unitPrice':      { en: 'Unit price', fr: 'Prix unitaire' },
 
   // Login
   'login.title':            { en: 'L.F.S Admin',    fr: 'L.F.S Admin' },

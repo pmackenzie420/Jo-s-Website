@@ -358,6 +358,65 @@ body.admin-modal-open .admin-main {
   color: var(--admin-ink);
 }
 
+.pricing-tier-row {
+  display: grid;
+  grid-template-columns: minmax(100px, 1fr) minmax(110px, 1fr) minmax(140px, 1fr) auto;
+  align-items: end;
+  gap: 12px;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--admin-border);
+}
+
+.pricing-tier-range,
+.pricing-tier-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  color: var(--admin-muted);
+  font-size: 12px;
+}
+
+.pricing-tier-range strong {
+  color: var(--admin-ink);
+  font-size: 15px;
+}
+
+.pricing-price-input {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.pricing-price-input .admin-input {
+  min-width: 0;
+}
+
+.pricing-save-row {
+  align-self: flex-end;
+  width: min(100%, 240px);
+}
+
+.admin-error,
+.admin-success {
+  padding: 12px 16px;
+  border-radius: var(--admin-radius);
+  background: var(--admin-surface);
+  border: 1px solid var(--admin-border);
+}
+
+.admin-error { color: var(--admin-danger); }
+.admin-success { color: var(--admin-brand); }
+
+@media (max-width: 640px) {
+  .pricing-tier-row {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .pricing-tier-range {
+    grid-column: 1 / -1;
+  }
+}
+
 .admin-input:focus,
 .admin-textarea:focus {
   outline: 2px solid var(--admin-brand-soft);

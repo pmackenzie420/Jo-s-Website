@@ -8,6 +8,7 @@ import AdminStockPage from './admin/AdminStockPage';
 import AdminDatesPage from './admin/AdminDatesPage';
 import AdminSearchPage from './admin/AdminSearchPage';
 import AdminEmailPage from './admin/AdminEmailPage';
+import AdminPricingPage from './admin/AdminPricingPage';
 import AdminCreateOrderPage from './admin/AdminCreateOrderPage';
 import AdminCustomerModal from './admin/AdminCustomerModal';
 import AdminPickupModal from './admin/AdminPickupModal';
@@ -370,6 +371,7 @@ export default function Admin() {
               onRefreshEmailActivity={() => handleRefreshEmailActivity({ showError: true })}
             />
           )}
+          {activeTab === 'pricing' && <AdminPricingPage adminLanguage={adminLanguage} />}
         </main>
 
         {AdminChickenEasterEgg && (

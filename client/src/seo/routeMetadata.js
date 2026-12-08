@@ -30,6 +30,17 @@ const ROUTE_METADATA = {
         'Consultez la liste de prix 2026 pour les poules pretes a pondre, les poussins a chair Ross et les depots pour agneaux vivants.'
     }
   },
+  '/products': {
+    robots: 'index, follow',
+    en: {
+      title: `Products | ${SITE_NAME}`,
+      description: 'Upcoming farm products, including fresh meat and chicken-inspired merchandise.'
+    },
+    fr: {
+      title: `Produits | ${SITE_NAME}`,
+      description: 'Les prochains produits de la ferme, dont des viandes fraîches et des articles inspirés des poules.'
+    }
+  },
   '/contact': {
     robots: 'index, follow',
     en: {

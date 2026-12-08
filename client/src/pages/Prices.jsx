@@ -1,4 +1,29 @@
 import './../styles/pages/Prices.css';
+import LOCATION_DETAILS from '../../../shared/locations.json';
+import { getPricingRules } from '../utils/catalog';
+
+const getCategory = (key) => getPricingRules().categories.find((category) => category.key === key);
+
+const formatTierRows = (category, lang, unit, suffix = '') => {
+  const minimumOrder = Number(category?.minOrderQty) || 1;
+  const tiers = [...(category?.tiers || [])]
+    .filter((tier) => Number(tier.minQty) >= minimumOrder)
+    .sort((first, second) => Number(second.minQty) - Number(first.minQty));
+  const locale = lang === 'fr' ? 'fr-CA' : 'en-CA';
+  return tiers.map((tier, index) => {
+    const minimum = Number(tier.minQty);
+    const maximum = index === 0 ? null : Number(tiers[index - 1].minQty) - 1;
+    const quantity = new Intl.NumberFormat(locale).format(minimum);
+    const range = maximum === null
+      ? `${quantity}+`
+      : `${quantity}–${new Intl.NumberFormat(locale).format(maximum)}`;
+    const price = new Intl.NumberFormat(locale, {
+      minimumFractionDigits: 2,
+      maximumFractionDigits: 2
+    }).format(Number(tier.unitCents) / 100);
+    return <tr key={`${minimum}-${tier.unitCents}`}><td>{range}</td><td>${price} {unit}{suffix}</td></tr>;
+  });
+};
 
 export default function Prices({ lang }) {
   // --- CONTENT DICTIONARY ---
@@ -56,6 +81,9 @@ export default function Prices({ lang }) {
   };
 
   const t = content[lang];
+  const layerCategory = getCategory('layer');
+  const meatCategory = getCategory('meat');
+  const lambCategory = getCategory('lamb');
 
   return (
     <div className="prices-container">
@@ -77,7 +105,7 @@ export default function Prices({ lang }) {
           </div>
           <div className="location-item">
             <strong>Montérégie</strong>
-            <span>315 Back Bush, Hemmingford, Qc J0L 1H0</span>
+            <span>{LOCATION_DETAILS.hemmingford?.address || '311 ch. Back Bush, Hemmingford, Qc J0L 1H0'}</span>
           </div>
         </div>
       </div>
@@ -93,10 +121,7 @@ export default function Prices({ lang }) {
                 <tr><th>{t.col_qty}</th><th>{t.col_price}</th></tr>
               </thead>
               <tbody>
-                <tr><td>50+</td><td>$14.60 {t.unit}</td></tr>
-                <tr><td>13 - 49</td><td>$16.00 {t.unit}</td></tr>
-                <tr><td>6 - 12</td><td>$17.75 {t.unit}</td></tr>
-                <tr><td>1 - 5</td><td>$18.25 {t.unit}</td></tr>
+                {formatTierRows(layerCategory, lang, t.unit)}
               </tbody>
             </table>
           </div>
@@ -108,10 +133,7 @@ export default function Prices({ lang }) {
                 <tr><th>{t.col_qty}</th><th>{t.col_price}</th></tr>
               </thead>
               <tbody>
-                <tr><td>50+</td><td>$14.60 {t.unit}</td></tr>
-                <tr><td>13 - 49</td><td>$16.00 {t.unit}</td></tr>
-                <tr><td>6 - 12</td><td>$17.75 {t.unit}</td></tr>
-                <tr><td>1 - 5</td><td>$18.25 {t.unit}</td></tr>
+                {formatTierRows(layerCategory, lang, t.unit)}
               </tbody>
             </table>
           </div>
@@ -128,10 +150,7 @@ export default function Prices({ lang }) {
                 <tr><th>{t.meat_col_qty}</th><th>{t.meat_col_price}</th></tr>
               </thead>
               <tbody>
-                <tr><td>300+</td><td>$2.25 {t.unit}</td></tr>
-                <tr><td>100 - 299</td><td>$2.40 {t.unit}</td></tr>
-                <tr><td>50 - 99</td><td>$2.60 {t.unit}</td></tr>
-                <tr><td>25 - 49</td><td>$2.75 {t.unit}</td></tr>
+                {formatTierRows(meatCategory, lang, t.unit)}
               </tbody>
             </table>
             <p className="meat-footer">{t.meat_footer}</p>
@@ -144,7 +163,7 @@ export default function Prices({ lang }) {
                 <tr><th>{t.col_qty}</th><th>{t.col_price}</th></tr>
               </thead>
               <tbody>
-                <tr><td>1+</td><td>$100.00 {t.unit} (dépôt / deposit)</td></tr>
+                {formatTierRows(lambCategory, lang, t.unit, lang === 'fr' ? ' (dépôt)' : ' (deposit)')}
               </tbody>
             </table>
             <p className="meat-footer">{t.lamb_footer}</p>

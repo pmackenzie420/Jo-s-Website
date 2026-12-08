@@ -6,6 +6,7 @@ import { injectSpeedInsights } from '@vercel/speed-insights'
 import App from './App.jsx'
 import ScrollToTop from './components/ScrollToTop.jsx'
 import { initSentry } from './sentry.js'
+import { loadPricingRules } from './utils/catalog.js'
 import {
   cleanupStaleBundleReloadState,
   isLikelyStaleBundleErrorLike,
@@ -47,3 +48,5 @@ ReactDOM.createRoot(document.getElementById('root')).render(
     </BrowserRouter>
   </React.StrictMode>,
 )
+
+void loadPricingRules()

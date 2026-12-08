@@ -41,6 +41,11 @@ const {
     sendTrackedEmailMessage,
     verifyManagedEmailAddress
 } = require('../logic/email-ops');
+const {
+    getPricingRules,
+    normalizeEditablePricingRules,
+    setPricingRules
+} = require('../logic/pricing');
 
 const ADMIN_ALLOWED_ORDER_STATUSES = new Set([
     'reserved',
@@ -2597,6 +2602,43 @@ const registerAdminRoutes = (app, deps) => {
             return res.json(payload);
         } catch (err) {
             return sendServerError(res, err, 'Failed to load admin metadata');
+        }
+    });
+
+    app.get('/api/admin/pricing-rules', checkAuth, (req, res) => {
+        return res.json(getPricingRules());
+    });
+
+    app.put('/api/admin/pricing-rules', checkAuth, async (req, res) => {
+        const normalizedRules = normalizeEditablePricingRules(req.body?.rules);
+        if (!normalizedRules) {
+            return res.status(400).json({ error: 'Enter valid quantity tiers and prices.' });
+        }
+        try {
+            const beforeRules = getPricingRules();
+            await pool.query(
+                `INSERT INTO pricing_settings (setting_key, rules, updated_at)
+                 VALUES ('current', $1::jsonb, NOW())
+                 ON CONFLICT (setting_key) DO UPDATE
+                 SET rules = EXCLUDED.rules, updated_at = NOW()`,
+                [JSON.stringify(normalizedRules)]
+            );
+            setPricingRules(normalizedRules);
+            const requestMeta = getRequestMetadata(req);
+            await recordAdminAuditAction(pool, {
+                actionType: 'pricing_rules_update',
+                targetType: 'pricing_rules',
+                targetId: 'current',
+                adminIdentifier: getAdminIdentifier(req),
+                requestId: requestMeta.requestId,
+                before: { categories: beforeRules.categories },
+                after: { categories: normalizedRules.categories },
+                ip: requestMeta.ip,
+                userAgent: requestMeta.userAgent
+            });
+            return res.json({ success: true, rules: normalizedRules });
+        } catch (err) {
+            return sendServerError(res, err, 'Failed to update pricing rules');
         }
     });
 

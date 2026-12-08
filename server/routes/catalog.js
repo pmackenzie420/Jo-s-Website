@@ -1,7 +1,13 @@
 const { fetchPickupDates, findPickupDateId, fetchPickupStockItems } = require('../logic/pickup');
+const { getPricingRules } = require('../logic/pricing');
 
 const registerCatalogRoutes = (app, deps) => {
     const { pool, sendServerError } = deps;
+
+    app.get('/api/pricing-rules', (req, res) => {
+        res.set('Cache-Control', 'no-store');
+        return res.json(getPricingRules());
+    });
 
     const handlePickupStockRequest = async (req, res) => {
         const date = typeof req.query.date === 'string' ? req.query.date : null;
