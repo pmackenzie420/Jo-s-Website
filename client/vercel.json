@@ -1,7 +1,7 @@
 {
   "crons": [
     {
-      "path": "/api/heartbeat",
+      "path": "/api/db-heartbeat",
       "schedule": "0 0 * * *"
     }
   ],

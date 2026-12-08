@@ -31,32 +31,6 @@ const rateLimitStore = new Map();
 let lastRateLimitPruneAt = 0;
 const RATE_LIMIT_PRUNE_INTERVAL_MS = 60 * 1000;
 const RATE_LIMIT_TABLE_NAME = 'rate_limit_entries';
-let rateLimitTableReadyPromise = null;
-
-const ensureRateLimitTable = async (pool) => {
-    if (!pool) return;
-    if (rateLimitTableReadyPromise) {
-        await rateLimitTableReadyPromise;
-        return;
-    }
-    rateLimitTableReadyPromise = (async () => {
-        await pool.query(
-            `
-            CREATE TABLE IF NOT EXISTS ${RATE_LIMIT_TABLE_NAME} (
-                key TEXT PRIMARY KEY,
-                count INTEGER NOT NULL,
-                reset_at TIMESTAMP WITH TIME ZONE NOT NULL
-            )
-            `
-        );
-        await pool.query(
-            `CREATE INDEX IF NOT EXISTS rate_limit_entries_reset_at_idx
-             ON ${RATE_LIMIT_TABLE_NAME} (reset_at)`
-        );
-    })();
-    await rateLimitTableReadyPromise;
-};
-
 const applyMemoryRateLimit = ({ key, now, windowMs, max, res, next }) => {
     if (now - lastRateLimitPruneAt >= RATE_LIMIT_PRUNE_INTERVAL_MS) {
         for (const [storedKey, storedValue] of rateLimitStore.entries()) {
@@ -81,7 +55,6 @@ const applyMemoryRateLimit = ({ key, now, windowMs, max, res, next }) => {
 };
 
 const applyDatabaseRateLimit = async ({ key, now, windowMs, max, pool, res, next }) => {
-    await ensureRateLimitTable(pool);
     const nowDate = new Date(now);
     const nextResetAt = new Date(now + windowMs);
     const result = await pool.query(

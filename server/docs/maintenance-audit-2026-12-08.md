@@ -109,3 +109,30 @@ No production changes, migrations, real payments, or email sends were performed.
 - `git diff --check` passes; local exports are ignored.
 - No live checkout, refund, email dispatch, production admin mutation or database
   audit was performed. Browser testing used Chromium, not Safari or real devices.
+
+## Follow-up rollout
+
+- New paid orders enqueue confirmations in the same Postgres transaction as the
+  order change. The worker restarts abandoned jobs after the lease expires and
+  retries failures with the same Resend idempotency key and exact request body.
+  Automatic sends stop before the provider's 24-hour key expires. Check
+  `confirmation_outbox.outcome` for `manual_review` and reconcile with provider
+  delivery history before choosing a manual resend. Existing orders were not
+  backfilled to avoid emailing old orders unexpectedly.
+- The Railway config runs `npm --prefix server run db:migrate` before deployment.
+  Verify Railway loads the root `railway.json` and review the pre-deploy command
+  before releasing. This upgrades an existing schema. The migration uses the
+  Railway service's `DATABASE_URL` by default. To use a separate
+  `MIGRATION_DATABASE_URL`, have the database administrator grant the runtime
+  role its required DML access, including an RLS policy on the outbox if the role
+  is neither its owner nor exempt from RLS. The startup process now performs no
+  schema DDL.
+- The configured Vercel daily cron now calls `/api/db-heartbeat`, an uncached
+  database check. Deploy the backend route before verifying Vercel's next run.
+  The existing hourly GitHub workflow remains in place. Confirm actual
+  scheduled deliveries in both dashboards after rollout.
+- The current production API responded to a preflight with the expected
+  `https://www.lesfermessoulard.farm` origin. This verifies observed behavior,
+  not the contents of Railway's variables.
+- Live data integrity, backup/restore settings, and the remaining FAQ facts
+  still require the approved audit credential, service access, or farm input.

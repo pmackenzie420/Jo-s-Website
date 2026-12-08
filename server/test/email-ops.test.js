@@ -187,3 +187,25 @@ test('listEmailActivity marks old pending rows as stale and preserves correlatio
     assert.ok(query.sql.includes("LOWER(COALESCE(em.send_status, '')) = 'pending'"));
     assert.equal(query.params.some((value) => value instanceof Date), true);
 });
+
+test('retrying a tracked confirmation already recorded as sent does not contact the provider again', async () => {
+    const deliveryId = '9ba59c31-313e-4150-82a6-63bcd73f8f2c';
+    const pool = {
+        async query(sql, params) {
+            if (sql.includes('INSERT INTO email_messages')) {
+                assert.equal(params.at(-1), deliveryId);
+                return { rows: [] };
+            }
+            assert.match(sql, /SELECT .* FROM email_messages WHERE id/);
+            return { rows: [{ id: deliveryId, sent_at: new Date(), provider_email_id: 'resend-1' }] };
+        }
+    };
+    const result = await sendTrackedEmailMessage({
+        pool,
+        deliveryId,
+        message: { to: { email: 'client@example.com' }, subject: 'Confirmation', text: 'Order confirmed' },
+        verifyEmail: async () => assert.fail('Already sent'),
+        sendEmailMessage: async () => assert.fail('Already sent')
+    });
+    assert.deepEqual(result, { success: true, emailMessageId: deliveryId, providerEmailId: 'resend-1' });
+});

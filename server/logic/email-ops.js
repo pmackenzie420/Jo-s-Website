@@ -169,11 +169,13 @@ const createEmailMessage = async (pool, payload) => {
             tags,
             metadata,
             last_event_type,
-            last_event_at
+            last_event_at,
+            id
         )
         VALUES (
-            $1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, $13, $14, $15, $16, $17::jsonb, $18::jsonb, $19, $20
+            $1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, $13, $14, $15, $16, $17::jsonb, $18::jsonb, $19, $20, COALESCE($21::uuid, gen_random_uuid())
         )
+        ON CONFLICT (id) DO NOTHING
         RETURNING *
         `,
         [
@@ -196,10 +198,13 @@ const createEmailMessage = async (pool, payload) => {
             JSON.stringify(toJsonArray(payload.tags)),
             JSON.stringify(toJsonObject(payload.metadata)),
             payload.lastEventType || null,
-            payload.lastEventAt || null
+            payload.lastEventAt || null,
+            payload.id || null
         ]
     );
-    return result.rows[0] || null;
+    if (result.rows.length || !payload.id) return result.rows[0] || null;
+    const existing = await pool.query('SELECT * FROM email_messages WHERE id = $1', [payload.id]);
+    return existing.rows[0] || null;
 };
 
 const attachEmailMessageOrders = async (pool, emailMessageId, orderIds) => {
@@ -378,7 +383,9 @@ const sendTrackedEmailMessage = async ({
     pool,
     verifyEmail,
     sendEmailMessage,
-    message
+    message,
+    deliveryId,
+    beforeProviderRequest
 }) => {
     const normalizedEmail = normalizeEmail(message?.to?.email);
     const toName = truncate(message?.to?.name, 120);
@@ -427,6 +434,7 @@ const sendTrackedEmailMessage = async ({
         };
     };
     const initialRecord = await createEmailMessage(pool, {
+        id: deliveryId,
         emailType,
         normalizedEmail: normalizedEmail || 'invalid-email',
         toEmail: truncate(message?.to?.email, 320) || normalizedEmail || 'invalid-email',
@@ -447,6 +455,13 @@ const sendTrackedEmailMessage = async ({
         lastEventType: 'pending',
         lastEventAt: nowIso()
     });
+    if (deliveryId && initialRecord.sent_at) {
+        return {
+            success: true,
+            emailMessageId: initialRecord.id,
+            providerEmailId: initialRecord.provider_email_id
+        };
+    }
     try {
         await attachEmailMessageOrders(pool, initialRecord?.id, orderIds);
     } catch (err) {
@@ -574,7 +589,8 @@ const sendTrackedEmailMessage = async ({
             replyTo: message?.replyTo,
             headers: message?.headers,
             tags: normalizedTags,
-            idempotencyKey
+            idempotencyKey,
+            beforeProviderRequest
         });
         const sentAt = nowIso();
         await updateEmailMessage(pool, initialRecord.id, {

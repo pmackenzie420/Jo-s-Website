@@ -21,8 +21,9 @@ const registerCatalogRoutes = (app, deps) => {
         }
     };
 
-    app.get('/api/heartbeat', async (req, res) => {
-        const shouldCheckDb = ['1', 'true', 'yes'].includes(
+    app.get(['/api/heartbeat', '/api/db-heartbeat'], async (req, res) => {
+        res.set('Cache-Control', 'no-store');
+        const shouldCheckDb = req.path === '/api/db-heartbeat' || ['1', 'true', 'yes'].includes(
             String(req.query.db || '').toLowerCase()
         );
         if (!shouldCheckDb) {
