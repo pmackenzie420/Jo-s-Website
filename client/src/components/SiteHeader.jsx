@@ -7,18 +7,18 @@ import '../styles/components/SiteHeader.css';
 const contentMap = {
     en: {
         alert: "Reservation required for any purchase.",
-        nav_home: "HOME",
-        nav_prices: "PRICE LIST",
-        nav_products: "PRODUCTS",
-        nav_order: "ORDER ONLINE",
+        nav_home: "Home",
+        nav_prices: "Price List",
+        nav_products: "Farm Shop",
+        nav_order: "Live Animals",
         contact: "Contact us",
     },
     fr: {
         alert: "Réservation nécessaire pour tout achat.",
-        nav_home: "ACCUEIL",
-        nav_prices: "LISTE DE PRIX",
-        nav_products: "PRODUITS",
-        nav_order: "COMMANDER",
+        nav_home: "Accueil",
+        nav_prices: "Liste de prix",
+        nav_products: "Boutique",
+        nav_order: "Animaux vivants",
         contact: "Contactez-nous",
     }
 };
@@ -136,8 +136,16 @@ export default function SiteHeader({ lang, setLang, cartCount, openCart }) {
         }
     }, [mobileStickyState.enabled]);
 
-    // Check if link is active
-    const isActive = (path) => location.pathname === path ? 'active' : '';
+    const pathname = location.pathname.replace(/\/+$/, '') || '/';
+    const activeSection = { '/checkout': '/order', '/success': '/order', '/products/checkout': '/products' }[pathname] || pathname;
+    const navLinks = [['/', t.nav_home], ['/prices', t.nav_prices], ['/order', t.nav_order], ['/products', t.nav_products]];
+    const renderLinks = (mobile = false) => navLinks.map(([path, label]) => (
+        <Link key={path} to={path} onClick={mobile ? handleNavClick : undefined}
+            className={`nav-link${mobile ? ' mobile-nav-link' : ''}${activeSection === path ? ' active' : ''}`}
+            aria-current={pathname === path ? 'page' : activeSection === path ? 'location' : undefined}>
+            {label}
+        </Link>
+    ));
 
     const handleNavClick = () => {
         setIsMenuOpen(false);
@@ -242,20 +250,14 @@ export default function SiteHeader({ lang, setLang, cartCount, openCart }) {
 
             <div id="mobile-menu" className={`mobile-menu ${isMenuOpen ? 'open' : ''}`}>
                 <nav className="mobile-nav-links">
-                    <Link to="/" className={`nav-link mobile-nav-link ${isActive('/')}`} onClick={handleNavClick}>{t.nav_home}</Link>
-                    <Link to="/prices" className={`nav-link mobile-nav-link ${isActive('/prices')}`} onClick={handleNavClick}>{t.nav_prices}</Link>
-                    <Link to="/products" className={`nav-link mobile-nav-link ${isActive('/products')}`} onClick={handleNavClick}>{t.nav_products}</Link>
-                    <Link to="/order" className={`nav-link mobile-nav-link ${isActive('/order')}`} onClick={handleNavClick}>{t.nav_order}</Link>
+                    {renderLinks(true)}
                 </nav>
             </div>
 
             {/* ROW 3: BROWN NAVIGATION BAR */}
             <nav className="brown-nav-bar">
                 <div className="brown-nav-content">
-                    <Link to="/" className={`nav-link ${isActive('/')}`}>{t.nav_home}</Link>
-                    <Link to="/prices" className={`nav-link ${isActive('/prices')}`}>{t.nav_prices}</Link>
-                    <Link to="/products" className={`nav-link ${isActive('/products')}`}>{t.nav_products}</Link>
-                    <Link to="/order" className={`nav-link ${isActive('/order')}`}>{t.nav_order}</Link>
+                    {renderLinks()}
                     {cartButton}
                 </div>
             </nav>

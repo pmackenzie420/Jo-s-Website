@@ -114,7 +114,7 @@ export default function Home({ lang }) {
       <div className="home-top-section">
         <div className="home-cta-row">
           <Link to="/order" className="cta-primary">
-            {lang === 'en' ? "Order Online" : "Commander en Ligne"}
+            {lang === 'en' ? "Order live animals" : "Commander des animaux vivants"}
           </Link>
           <Link to="/prices" className="cta-secondary">
             {lang === 'en' ? "View Prices" : "Voir les Prix"}

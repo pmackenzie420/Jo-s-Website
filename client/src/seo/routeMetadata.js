@@ -33,18 +33,18 @@ const ROUTE_METADATA = {
   '/products': {
     robots: 'index, follow',
     en: {
-      title: `Products | ${SITE_NAME}`,
-      description: 'Upcoming farm products, including fresh meat and chicken-inspired merchandise.'
+      title: `Farm Shop | ${SITE_NAME}`,
+      description: 'Browse fresh meat and farm merchandise and send an order request to Les Fermes Soulard.'
     },
     fr: {
-      title: `Produits | ${SITE_NAME}`,
-      description: 'Les prochains produits de la ferme, dont des viandes fraîches et des articles inspirés des poules.'
+      title: `Boutique | ${SITE_NAME}`,
+      description: 'Découvrez les viandes fraîches et les articles de la ferme et envoyez une demande de commande aux Fermes Soulard.'
     }
   },
   '/products/checkout': {
     robots: 'noindex, nofollow',
-    en: { title: `Order request | ${SITE_NAME}`, description: 'Send an unpaid product order request to the farm.' },
-    fr: { title: `Demande de commande | ${SITE_NAME}`, description: 'Envoyez une demande de commande sans paiement à la ferme.' }
+    en: { title: `Farm Shop order request | ${SITE_NAME}`, description: 'Send an unpaid product order request to the farm.' },
+    fr: { title: `Demande de commande en boutique | ${SITE_NAME}`, description: 'Envoyez une demande de commande sans paiement à la ferme.' }
   },
   '/contact': {
     robots: 'index, follow',
@@ -75,25 +75,25 @@ const ROUTE_METADATA = {
   '/order': {
     robots: 'index, follow',
     en: {
-      title: `Order Online | ${SITE_NAME}`,
+      title: `Live Animals | ${SITE_NAME}`,
       description:
         'Reserve hens, broiler chicks, and lambs online with pickup scheduling from Les Fermes Soulard.'
     },
     fr: {
-      title: `Commander En Ligne | ${SITE_NAME}`,
+      title: `Animaux vivants | ${SITE_NAME}`,
       description:
-        'Reservez en ligne des poules, des poussins a chair et des agneaux avec selection du lieu et de la date de ramassage.'
+        'Réservez vos poules, poussins à chair et agneaux et choisissez votre lieu et votre date de ramassage.'
     }
   },
   '/checkout': {
     robots: 'noindex, nofollow',
     en: {
       title: `Checkout | ${SITE_NAME}`,
-      description: 'Secure checkout for Les Fermes Soulard online orders.'
+      description: 'Complete your live animal reservation with Les Fermes Soulard.'
     },
     fr: {
       title: `Paiement | ${SITE_NAME}`,
-      description: 'Paiement securise pour les commandes en ligne de Les Fermes Soulard.'
+      description: 'Finalisez votre réservation d’animaux vivants auprès des Fermes Soulard.'
     }
   },
   '/success': {

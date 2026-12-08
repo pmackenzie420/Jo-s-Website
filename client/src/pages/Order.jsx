@@ -32,7 +32,7 @@ export default function Order({ lang }) {
 
   // Content Dictionary (Local to this page)
   const t = {
-    title: lang === 'en' ? "Order Online" : "Commander en ligne",
+    title: lang === 'en' ? "Live Animals" : "Animaux vivants",
     summary: lang === 'en' ? "Order Summary" : "Résumé de la commande",
     checkout: lang === 'en' ? "PROCEED TO CHECKOUT" : "PAYER",
     empty: lang === 'en' ? "Cart is empty" : "Panier vide",

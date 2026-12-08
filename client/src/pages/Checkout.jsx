@@ -50,7 +50,7 @@ export default function Checkout({ lang }) {
 
   const topBackLabel = currentStep === 2
     ? (lang === 'en' ? 'Back to Information' : 'Retour aux informations')
-    : (lang === 'en' ? 'Back to Order' : 'Retour à la commande');
+    : (lang === 'en' ? 'Back to Live Animals' : 'Retour aux animaux vivants');
 
   useEffect(() => {
     if (isFirstRender.current) {
@@ -71,7 +71,7 @@ export default function Checkout({ lang }) {
       <div className="checkout-empty">
         <h2>{lang === 'en' ? 'Cart is empty' : 'Panier vide'}</h2>
         <button onClick={goToOrder}>
-          {lang === 'en' ? 'Back to Order' : 'Retour à la commande'}
+          {lang === 'en' ? 'Back to Live Animals' : 'Retour aux animaux vivants'}
         </button>
       </div>
     );

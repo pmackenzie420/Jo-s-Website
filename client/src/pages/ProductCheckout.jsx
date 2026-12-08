@@ -8,7 +8,7 @@ import '../styles/pages/ProductCheckout.css';
 const TEXT = {
   en: {
     title: 'Send an order request', intro: 'We will confirm availability, final pricing, and fulfillment with you. Nothing is charged today.',
-    empty: 'Your cart is empty.', back: 'Back to products', summary: 'Request summary', subtotal: 'Illustrative subtotal',
+    empty: 'Your cart is empty.', back: 'Back to Farm Shop', summary: 'Request summary', subtotal: 'Illustrative subtotal',
     name: 'Name', email: 'Email', phone: 'Phone', address: 'Delivery address or postal code (optional)', notes: 'Notes for the farm',
     pickupTitle: 'Fresh meat pickup', location: 'Pickup location', date: 'Pickup date', choose: 'Choose one', loading: 'Loading dates…', noDates: 'No dates currently listed',
     selectPickup: 'Choose a pickup location and date for fresh meat.', merch: 'Merch fulfillment', merchNote: 'Shipping or pickup is not set up yet. Tell us your preferred delivery option; we will confirm what is possible.',
@@ -19,7 +19,7 @@ const TEXT = {
   },
   fr: {
     title: 'Envoyer une demande de commande', intro: 'Nous confirmerons la disponibilité, le prix final et le mode de remise. Aucun paiement n’est prélevé aujourd’hui.',
-    empty: 'Votre panier est vide.', back: 'Retour aux produits', summary: 'Résumé de la demande', subtotal: 'Sous-total indicatif',
+    empty: 'Votre panier est vide.', back: 'Retour à la boutique', summary: 'Résumé de la demande', subtotal: 'Sous-total indicatif',
     name: 'Nom', email: 'Courriel', phone: 'Téléphone', address: 'Adresse ou code postal de livraison (facultatif)', notes: 'Notes pour la ferme',
     pickupTitle: 'Ramassage de viande fraîche', location: 'Lieu de ramassage', date: 'Date de ramassage', choose: 'Choisir', loading: 'Chargement des dates…', noDates: 'Aucune date affichée pour le moment',
     selectPickup: 'Choisissez un lieu et une date pour le ramassage de la viande.', merch: 'Remise des articles', merchNote: 'La livraison ou le ramassage des articles n’est pas encore configuré. Indiquez votre préférence; nous confirmerons les options possibles.',
