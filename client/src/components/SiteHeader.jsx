@@ -30,6 +30,7 @@ const MOBILE_STICKY_PROGRESS_EPSILON = 0.01;
 export default function SiteHeader({ lang, setLang, cartCount, openCart }) {
     const t = contentMap[lang];
     const location = useLocation();
+    const shopPage = location.pathname.replace(/\/+$/, '') === '/products';
     const [isMenuOpen, setIsMenuOpen] = useState(false);
     const [mobileStickyState, setMobileStickyState] = useState({
         enabled: true,
@@ -37,7 +38,7 @@ export default function SiteHeader({ lang, setLang, cartCount, openCart }) {
     });
 
     useEffect(() => {
-        if (typeof window === 'undefined') {
+        if (shopPage || typeof window === 'undefined') {
             return;
         }
 
@@ -128,13 +129,13 @@ export default function SiteHeader({ lang, setLang, cartCount, openCart }) {
                 mediaQuery.removeListener(onMediaChange);
             }
         };
-    }, []);
+    }, [shopPage]);
 
     useEffect(() => {
-        if (!mobileStickyState.enabled) {
+        if (!shopPage && !mobileStickyState.enabled) {
             setIsMenuOpen(false);
         }
-    }, [mobileStickyState.enabled]);
+    }, [mobileStickyState.enabled, shopPage]);
 
     const pathname = location.pathname.replace(/\/+$/, '') || '/';
     const sectionByPath = { '/checkout': '/order', '/success': '/order', '/products/checkout': '/products' };
@@ -168,9 +169,31 @@ export default function SiteHeader({ lang, setLang, cartCount, openCart }) {
         <span aria-hidden="true">{cartCount}</span>
     </button>;
 
+    const menuButton = (
+        <button
+            className="menu-toggle"
+            type="button"
+            aria-label={lang === 'fr' ? 'Menu de navigation' : 'Navigation menu'}
+            aria-expanded={isMenuOpen}
+            aria-controls="mobile-menu"
+            onClick={() => setIsMenuOpen((open) => !open)}
+        >
+            <span className="menu-bar" />
+            <span className="menu-bar" />
+            <span className="menu-bar" />
+        </button>
+    );
+    const mobileMenu = (
+        <div id="mobile-menu" inert={!isMenuOpen} className={`mobile-menu ${isMenuOpen ? 'open' : ''}`}>
+            <nav className="mobile-nav-links">
+                {renderLinks(true)}
+            </nav>
+        </div>
+    );
+
     return (
         <header
-            className={`site-header ${mobileStickyState.enabled ? 'mobile-sticky-enabled' : ''}`}
+            className={`site-header ${shopPage ? 'site-header--shop' : mobileStickyState.enabled ? 'mobile-sticky-enabled' : ''}`}
             style={{ '--mobile-sticky-progress': mobileStickyState.progress }}
         >
             {/* ROW 1: GREEN BAR with language and mobile actions */}
@@ -201,7 +224,9 @@ export default function SiteHeader({ lang, setLang, cartCount, openCart }) {
                         </Link>
                     </div>
                     {cartButton}
+                    {shopPage && menuButton}
                 </div>
+                {shopPage && mobileMenu}
             </div>
 
             {/* ROW 2: WHITE HEADER with Logo (Left) and Contact Info (Right) */}
@@ -212,18 +237,7 @@ export default function SiteHeader({ lang, setLang, cartCount, openCart }) {
                         <img src="/LOGO.png" alt="Les Fermes Soulard S.E.N.C." className="header-logo" />
                     </Link>
 
-                    <button
-                        className="menu-toggle"
-                        type="button"
-                        aria-label={lang === 'fr' ? 'Menu de navigation' : 'Navigation menu'}
-                        aria-expanded={isMenuOpen}
-                        aria-controls="mobile-menu"
-                        onClick={() => setIsMenuOpen((open) => !open)}
-                    >
-                        <span className="menu-bar" />
-                        <span className="menu-bar" />
-                        <span className="menu-bar" />
-                    </button>
+                    {!shopPage && menuButton}
 
                     {/* Contact Info Right */}
                     <div className="contact-section">
@@ -255,11 +269,7 @@ export default function SiteHeader({ lang, setLang, cartCount, openCart }) {
                 </div>
             </div>
 
-            <div id="mobile-menu" className={`mobile-menu ${isMenuOpen ? 'open' : ''}`}>
-                <nav className="mobile-nav-links">
-                    {renderLinks(true)}
-                </nav>
-            </div>
+            {!shopPage && mobileMenu}
 
             {/* ROW 3: BROWN NAVIGATION BAR */}
             <nav className="brown-nav-bar">

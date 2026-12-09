@@ -223,3 +223,19 @@ html::before {
   }
 }
 .boxed-footer-logo { max-width: 100%; object-fit: contain; }
+
+@media (max-width: 800px) {
+  html:has(.site-header--shop),
+  body:has(.site-header--shop) {
+    overflow-x: clip;
+  }
+
+  html:has(.site-header--shop)::before { display: none; }
+
+  #root:has(> .site-header--shop) {
+    background: var(--color-white);
+  }
+
+  .site-header--shop ~ .page-wrapper { width: 100%; }
+  .site-header--shop ~ .boxed-footer { background: var(--color-accent); }
+}

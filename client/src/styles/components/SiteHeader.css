@@ -376,3 +376,32 @@
   .lang-toggle { white-space: nowrap; }
   .nav-cart { min-width: 40px; padding-inline: 2px; }
 }
+
+@media (max-width: 800px) {
+  .site-header--shop { display: contents; }
+
+  .site-header--shop .green-top-bar {
+    position: sticky;
+    top: 0;
+    z-index: 40;
+  }
+
+  .site-header--shop .green-bar-content {
+    gap: clamp(.25rem, 1.25vw, .75rem);
+    padding-inline: clamp(.5rem, 3vw, 1.25rem);
+  }
+
+  .site-header--shop .lang-toggle {
+    font-size: clamp(.75rem, 3.6vw, .875rem);
+    white-space: nowrap;
+  }
+
+  .site-header--shop .mobile-contact-link {
+    font-size: clamp(.75rem, 3.6vw, .8125rem);
+    white-space: nowrap;
+  }
+
+  .site-header--shop .menu-toggle { flex: none; }
+  .site-header--shop .menu-bar { background: var(--color-white); }
+  .site-header--shop .mobile-menu.open { max-height: 75dvh; overflow-y: auto; }
+}

@@ -5,8 +5,8 @@
       "category": "meat",
       "title": { "en": "Whole chicken", "fr": "Poulet entier" },
       "description": {
-        "en": "A whole bird for roasting. Ask us about the weight you’d like.",
-        "fr": "Un poulet à rôtir. Indiquez-nous le poids souhaité."
+        "en": "A whole bird for roasting. Tell us your preferred weight in the notes at checkout.",
+        "fr": "Un poulet à rôtir. Indiquez le poids souhaité dans les notes à la caisse."
       },
       "image": "/photos/shop/whole-chicken.webp",
       "sampleUnitCents": 2500,
