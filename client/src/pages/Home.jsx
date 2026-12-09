@@ -82,7 +82,7 @@ export default function Home({ lang }) {
     },
     {
       title: 'Montérégie',
-      address: LOCATION_DETAILS.hemmingford?.address || '315 Back Bush, Hemmingford, QC'
+      address: LOCATION_DETAILS.hemmingford?.address || '311 Back Bush, Hemmingford, QC'
     }
   ];
 

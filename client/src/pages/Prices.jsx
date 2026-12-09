@@ -77,7 +77,7 @@ export default function Prices({ lang }) {
           </div>
           <div className="location-item">
             <strong>Montérégie</strong>
-            <span>315 Back Bush, Hemmingford, Qc J0L 1H0</span>
+            <span>311 Back Bush, Hemmingford, Qc J0L 1H0</span>
           </div>
         </div>
       </div>
