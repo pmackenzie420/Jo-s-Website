@@ -173,14 +173,9 @@ export default function SiteHeader({ lang, setLang, cartCount, openCart }) {
             className={`site-header ${mobileStickyState.enabled ? 'mobile-sticky-enabled' : ''}`}
             style={{ '--mobile-sticky-progress': mobileStickyState.progress }}
         >
-            {/* ROW 1: GREEN BAR with Language Selector (Right) */}
+            {/* ROW 1: GREEN BAR with language and mobile actions */}
             <div className="green-top-bar">
                 <div className="green-bar-content">
-                    <div className="mobile-contact">
-                        <Link to="/contact" className="mobile-contact-link">
-                            {t.contact}
-                        </Link>
-                    </div>
                     <div className="lang-toggle">
                         <button
                             type="button"
@@ -199,6 +194,11 @@ export default function SiteHeader({ lang, setLang, cartCount, openCart }) {
                         >
                             English
                         </button>
+                    </div>
+                    <div className="mobile-contact">
+                        <Link to="/contact" className="mobile-contact-link">
+                            {t.contact}
+                        </Link>
                     </div>
                     {cartButton}
                 </div>

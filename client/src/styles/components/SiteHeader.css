@@ -325,8 +325,13 @@
     right: 12px;
   }
 
+  .lang-toggle {
+    margin-left: 0;
+  }
+
   .mobile-contact {
     display: block;
+    margin-left: auto;
   }
 }
 
