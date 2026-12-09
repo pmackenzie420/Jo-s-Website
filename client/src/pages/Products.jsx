@@ -7,12 +7,12 @@ import '../styles/pages/Products.css';
 const labels = {
   fr: {
     title: 'Boutique', all: 'Tous les produits', meat: 'Viandes fraîches', merch: 'Articles de la ferme',
-    sample: 'Aperçu · Prix indicatifs en $ CA', add: 'Ajouter au panier', added: 'Ajouté au panier',
+    add: 'Ajouter au panier', added: 'Ajouté au panier',
     size: 'Choisir la taille', limit: 'Limite atteinte', categories: 'Catégories de produits'
   },
   en: {
     title: 'Farm Shop', all: 'All products', meat: 'Fresh meat', merch: 'Farm goods',
-    sample: 'Preview · Sample prices in CAD', add: 'Add to cart', added: 'Added to cart',
+    add: 'Add to cart', added: 'Added to cart',
     size: 'Choose size', limit: 'Limit reached', categories: 'Product categories'
   }
 };
@@ -65,7 +65,6 @@ export default function Products({ lang }) {
       <nav aria-label={t.categories}>
         {['all', 'meat', 'merch'].map(key => <button type="button" key={key} aria-pressed={category === key} onClick={() => setCategory(key)}>{t[key]}</button>)}
       </nav>
-      <small>{t.sample}</small>
     </header>
     {['meat', 'merch'].filter(key => category === 'all' || category === key).map(key =>
       <section key={key} className="farm-department" aria-label={t[key]}>

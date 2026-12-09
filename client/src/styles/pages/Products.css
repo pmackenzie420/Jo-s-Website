@@ -35,7 +35,6 @@
 }
 
 .farm-masthead button:hover { color: var(--color-accent); }
-.farm-masthead small { display: block; margin-top: 10px; font-size: 13px; color: var(--color-text-muted); }
 .farm-department { margin-top: 18px; }
 .farm-department + .farm-department { margin-top: 32px; }
 .farm-department h2 { margin: 0 0 10px; font-size: 21px; }
