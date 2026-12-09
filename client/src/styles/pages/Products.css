@@ -1,16 +1,15 @@
-.farm-store {
-  padding: 12px clamp(8px, 2.25vw, 32px) 38px;
-  color: var(--color-text-strong);
-}
 .farm-masthead {
-  display: flex;
+  display: grid;
+  grid-template-columns: 1fr auto;
   align-items: center;
-  flex-wrap: wrap;
-  gap: 4px 30px;
+  column-gap: 16px;
   border-bottom: var(--border-soft);
-  padding-bottom: 8px;
 }
-.farm-masthead h1 { margin: 0; font-size: clamp(25px, 2.2vw, 32px); letter-spacing: -.035em; }
+.farm-masthead h1 {
+  grid-column: 1 / -1;
+  margin: 0 0 12px;
+  text-transform: uppercase;
+}
 .farm-masthead nav { display: flex; align-items: center; gap: 18px; }
 .farm-masthead button {
   padding: 10px 0 8px;
@@ -27,37 +26,34 @@
 .farm-masthead small { margin-left: auto; font-size: 13px; color: var(--color-text-muted); }
 .farm-department { margin-top: 18px; }
 .farm-department + .farm-department { margin-top: 32px; }
-.farm-department h2 { margin: 0 0 10px; font-size: 21px; letter-spacing: -.025em; }
+.farm-department h2 { margin: 0 0 10px; font-size: 21px; }
 .farm-grid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 25px clamp(16px,2vw,26px); }
 .farm-tile { min-width: 0; display: flex; flex-direction: column; }
 .farm-tile > img { width: 100%; height: auto; aspect-ratio: 1.45; object-fit: cover; border-radius: var(--radius-xs); background: var(--color-surface-subtle); }
 .farm-tile-heading { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 4px 8px; margin-top: 12px; }
-.farm-tile h3 { margin: 0; font-size: clamp(18px,1.45vw,21px); line-height: 1.2; letter-spacing: -.035em; }
-.farm-price { font-weight: 700; white-space: nowrap; }
+.farm-tile h3 { margin: 0; font-size: 18px; line-height: 1.25; }
+.farm-price { white-space: nowrap; }
 .farm-price small { font-size: 13px; color: var(--color-text-muted); font-weight: 400; }
 .farm-tile p { color: var(--color-text-muted); margin: 6px 0 12px; font-size: 14px; line-height: 1.45; }
 .farm-tile-actions { margin-top: auto; }
 .farm-tile-actions select { display: block; width: 100%; margin-bottom: 8px; }
 .farm-buy-row { display: flex; gap: 8px; }
-.shop-add { flex: 1; }
+.shop-add.primary-order-button { flex: 1; min-width: 0; min-height: 48px; font-size: 14px; line-height: 1.25; }
 .farm-announcement { width: 1px; height: 1px; position: absolute; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 @media (min-width: 751px) and (max-width: 1050px) {
   .farm-tile-heading { flex-direction: column; }
 }
+
 @media (max-width: 750px) {
   .farm-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
-  .farm-store { padding-inline: 8px; }
-  .farm-masthead { gap: 0 20px; }
-  .farm-masthead small { margin-left: 0; }
 }
+
+@media (max-width: 600px) {
+  .farm-masthead { grid-template-columns: 1fr; padding-bottom: 8px; }
+  .farm-masthead small { margin: 4px 0 0; }
+}
+
 @media (max-width: 540px) {
   .farm-grid { grid-template-columns: minmax(0,1fr); }
-  .farm-masthead { display: grid; grid-template-columns: auto 1fr; gap: 2px 8px; }
-  .farm-masthead small { grid-column: 2; grid-row: 1; text-align: right; font-size: 12px; }
-  .farm-masthead nav { grid-column: 1 / -1; }
   .farm-department + .farm-department { margin-top: 26px; }
-}
-@media (max-width: 380px) {
-  .farm-masthead nav { gap: 14px; }
-  .farm-masthead button { font-size: 13px; }
 }

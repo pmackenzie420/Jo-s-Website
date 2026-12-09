@@ -4,7 +4,7 @@ import { MAX_QUANTITY } from '../utils/productCart';
 export default function ShopQuantity({ value, max = MAX_QUANTITY, onChange, name, lang }) {
   const [draft, setDraft] = useState(null);
   const french = lang === 'fr';
-  return <div className="shop-quantity">
+  return <div className="stepper shop-quantity">
     <button type="button" disabled={value <= 1} aria-label={(french ? 'Diminuer' : 'Decrease') + ' · ' + name}
       onClick={() => onChange(value - 1)}>−</button>
     <input type="number" inputMode="numeric" min="1" max={max || 1} step="1" disabled={!max}

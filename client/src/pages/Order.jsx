@@ -231,7 +231,7 @@ export default function Order({ lang }) {
       </div>
 
       {/* Right Column */}
-      <div className="order-summary">
+      <div className="order-summary order-summary-panel">
         <h3>{t.summary}</h3>
         {cartItems.map(item => (
           <div key={item.id} className="summary-row">
@@ -243,7 +243,7 @@ export default function Order({ lang }) {
           <span>Total</span>
           <span>${grandTotal.toFixed(2)}</span>
         </div>
-        <button className="btn-checkout" onClick={handleCheckout} disabled={!canCheckout}>
+        <button className="btn-checkout primary-order-button" onClick={handleCheckout} disabled={!canCheckout}>
           {loading ? "..." : t.checkout}
         </button>
       </div>

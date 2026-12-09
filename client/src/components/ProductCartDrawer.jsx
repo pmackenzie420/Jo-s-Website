@@ -32,11 +32,11 @@ export default function ProductCartDrawer({ drawer, cart, count, quantity, lang 
         })}</ul>
         <footer><div><strong>{fr ? 'Total estimé' : 'Estimated total'}</strong><strong>{formatPrice(total, lang)}</strong></div>
           <p>{fr ? 'La ferme confirmera le prix et la disponibilité. Aucun paiement aujourd’hui.' : 'The farm will confirm pricing and availability. No payment today.'}</p>
-          <Link className="shop-checkout-button" to="/products/checkout" onClick={close}>{fr ? 'Revoir ma demande' : 'Review order request'} →</Link>
+          <Link className="shop-checkout-button primary-order-button" to="/products/checkout" onClick={close}>{fr ? 'Revoir ma demande' : 'Review order request'} →</Link>
         </footer>
       </> : <div className="shop-empty"><p>{fr ? 'Votre panier de produits est vide.' : 'Your product cart is empty.'}</p>
         {location.pathname === '/order' || location.pathname === '/checkout' ? <p>{fr ? 'Votre réservation se poursuit dans la section Animaux vivants.' : 'Your reservation continues in Live Animals.'}</p> : null}
-        <Link to="/products" className="shop-checkout-button" onClick={close}>{fr ? 'Voir la boutique' : 'Browse the farm shop'}</Link></div>}
+        <Link to="/products" className="shop-checkout-button primary-order-button" onClick={close}>{fr ? 'Voir la boutique' : 'Browse the farm shop'}</Link></div>}
     </div>
   </dialog>;
 }

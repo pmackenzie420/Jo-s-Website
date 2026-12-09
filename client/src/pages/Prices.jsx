@@ -86,9 +86,9 @@ export default function Prices({ lang }) {
   const lambCategory = getCategory('lamb');
 
   return (
-    <div className="prices-container">
+    <div className="prices-container page-content">
 
-      <h2 className="prices-title">
+      <h2 className="prices-title page-title">
         {t.title}
       </h2>
 

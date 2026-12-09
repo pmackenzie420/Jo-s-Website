@@ -89,9 +89,9 @@ export default function ProductCheckout({ lang }) {
   };
 
   if (reference) return (
-    <main className="product-checkout-page product-request-success">
+    <main className="product-checkout-page page-content product-request-success">
       <div className="product-request-success-mark" aria-hidden="true">✓</div>
-      <h1>{t.successTitle}</h1>
+      <h1 className="page-title">{t.successTitle}</h1>
       <p>{t.success}</p>
       <strong>{t.reference}: {reference}</strong>
       <Link to="/products">{t.back}</Link>
@@ -99,15 +99,15 @@ export default function ProductCheckout({ lang }) {
   );
 
   if (!items.length) return (
-    <main className="product-checkout-page product-checkout-empty">
-      <h1>{t.empty}</h1><Link to="/products">{t.back}</Link>
+    <main className="product-checkout-page page-content product-checkout-empty">
+      <h1 className="page-title">{t.empty}</h1><Link to="/products">{t.back}</Link>
     </main>
   );
 
   return (
-    <main className="product-checkout-page">
+    <main className="product-checkout-page page-content">
       <Link className="product-checkout-back" to="/products">← {t.back}</Link>
-      <header className="product-checkout-header"><h1>{t.title}</h1><p>{t.intro}</p></header>
+      <header className="product-checkout-header"><h1 className="page-title">{t.title}</h1><p>{t.intro}</p></header>
       <div className="product-checkout-layout">
         <form className="product-request-form" onSubmit={submit}>
           <section className="product-form-section">
@@ -134,9 +134,9 @@ export default function ProductCheckout({ lang }) {
           <section className="product-form-section"><label>{t.notes}<textarea rows="4" maxLength="1000" value={form.notes} onChange={(event) => update('notes', event.target.value)} /></label></section>
           <p className="product-request-nocharge">{t.noCharge}</p>
           {error && <p className="product-request-error" role="alert">{error}</p>}
-          <button className="shop-checkout-button" type="submit" disabled={submitting}>{submitting ? t.submitting : t.submit}</button>
+          <button className="shop-checkout-button primary-order-button" type="submit" disabled={submitting}>{submitting ? t.submitting : t.submit}</button>
         </form>
-        <aside className="product-checkout-summary"><h2>{t.summary}</h2>{items.map((item) => <div className="product-checkout-line" key={item.key}><span>{item.qty} × {item.title[lang] || item.title.en}{item.option ? ` (${item.option})` : ''}</span><strong>{formatPrice(item.sampleUnitCents * item.qty, lang)}</strong></div>)}<div className="product-checkout-total"><span>{t.subtotal}</span><strong>{formatPrice(subtotal, lang)}</strong></div></aside>
+        <aside className="product-checkout-summary order-summary-panel"><h2>{t.summary}</h2>{items.map((item) => <div className="product-checkout-line" key={item.key}><span>{item.qty} × {item.title[lang] || item.title.en}{item.option ? ` (${item.option})` : ''}</span><strong>{formatPrice(item.sampleUnitCents * item.qty, lang)}</strong></div>)}<div className="product-checkout-total"><span>{t.subtotal}</span><strong>{formatPrice(subtotal, lang)}</strong></div></aside>
       </div>
     </main>
   );

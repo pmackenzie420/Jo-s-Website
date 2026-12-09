@@ -31,7 +31,7 @@ function ProductTile({ product, lang, cart, add }) {
     <img src={product.image} alt={title} width="800" height="800" loading={product.category === 'meat' ? 'eager' : 'lazy'} />
     <div className="farm-tile-heading">
       <h3>{title}</h3>
-      <div className="farm-price">{formatPrice(product.sampleUnitCents, lang)} <small>/ {product.unit[lang]}</small></div>
+      <div className="farm-price product-price">{formatPrice(product.sampleUnitCents, lang)} <small>/ {product.unit[lang]}</small></div>
     </div>
     <p>{product.description[lang]}</p>
     <div className="farm-tile-actions">
@@ -42,7 +42,7 @@ function ProductTile({ product, lang, cart, add }) {
       </select>}
       <div className="farm-buy-row">
         <ShopQuantity value={qty} max={remaining} lang={lang} name={title} onChange={value => { setRequested(value); setAdded(0); }} />
-        <button type="button" className="shop-add" disabled={!remaining || (!!product.options && !size)}
+        <button type="button" className="shop-add primary-order-button" disabled={!remaining || (!!product.options && !size)}
           aria-label={t.add + ' · ' + title} onClick={() => {
             add(product, size, qty);
             setAdded(qty);
@@ -59,9 +59,9 @@ export default function Products({ lang }) {
   const t = labels[lang];
   const [category, setCategory] = useState('all');
   const { cart, add } = useOutletContext();
-  return <main className="farm-store">
+  return <main className="farm-store page-content">
     <header className="farm-masthead">
-      <h1>{t.title}</h1>
+      <h1 className="page-title">{t.title}</h1>
       <nav aria-label={t.categories}>
         {['all', 'meat', 'merch'].map(key => <button type="button" key={key} aria-pressed={category === key} onClick={() => setCategory(key)}>{t[key]}</button>)}
       </nav>
