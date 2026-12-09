@@ -5,10 +5,10 @@
       "category": "meat",
       "title": { "en": "Whole chicken", "fr": "Poulet entier" },
       "description": {
-        "en": "A whole roaster that challenged a rubber duck to a drag race. The duck is still demanding a rematch.",
-        "fr": "Un poulet à rôtir qui a défié un canard en caoutchouc à la course. Le canard exige sa revanche."
+        "en": "A whole bird for roasting. Ask us about the weight you’d like.",
+        "fr": "Un poulet à rôtir. Indiquez-nous le poids souhaité."
       },
-      "image": "/photos/shop/whole-chicken-preview.webp",
+      "image": "/photos/shop/whole-chicken.webp",
       "sampleUnitCents": 2500,
       "unit": { "en": "each", "fr": "ch." },
       "fulfillment": "pickup"
@@ -18,10 +18,10 @@
       "category": "meat",
       "title": { "en": "Family chicken pack", "fr": "Paquet familial de poulet" },
       "description": {
-        "en": "Mixed cuts for the grill. Brings the whole family together, unless someone flips the board game again.",
-        "fr": "Un assortiment pour le barbecue qui rassemble toute la famille, sauf si quelqu’un renverse encore le jeu de société."
+        "en": "A mix of cuts for the barbecue or roasting pan.",
+        "fr": "Un assortiment de morceaux pour le barbecue ou la rôtissoire."
       },
-      "image": "/photos/shop/family-pack-preview.webp",
+      "image": "/photos/shop/family-pack.webp",
       "sampleUnitCents": 3200,
       "unit": { "en": "pack", "fr": "paquet" },
       "fulfillment": "pickup"
@@ -31,10 +31,10 @@
       "category": "meat",
       "title": { "en": "Chicken breast pack", "fr": "Paquet de poitrines de poulet" },
       "description": {
-        "en": "Chicken breasts for the skillet. The hens have retired to the spa and are taking absolutely no calls.",
-        "fr": "Des poitrines pour la poêle. Les poules sont au spa et ont coupé leur téléphone."
+        "en": "Breast portions for the skillet or grill.",
+        "fr": "Des portions de poitrine à cuire à la poêle ou sur le gril."
       },
-      "image": "/photos/shop/chicken-breast-preview.webp",
+      "image": "/photos/shop/chicken-breast.webp",
       "sampleUnitCents": 1800,
       "unit": { "en": "pack", "fr": "paquet" },
       "fulfillment": "pickup"
@@ -44,10 +44,10 @@
       "category": "merch",
       "title": { "en": "Chicken farm T-shirt", "fr": "T-shirt de la ferme" },
       "description": {
-        "en": "A cotton tee with a tiny hen on the chest. Our head of fashion insists the likeness is a little too flattering.",
-        "fr": "Un t-shirt en coton brodé d’une poule. Notre directrice artistique trouve que le portrait la flatte un peu trop."
+        "en": "A cotton tee with a small hen on the chest.",
+        "fr": "Un t-shirt en coton avec une petite poule sur la poitrine."
       },
-      "image": "/photos/shop/hen-tee-preview.webp",
+      "image": "/photos/shop/hen-tee.webp",
       "sampleUnitCents": 2800,
       "unit": { "en": "each", "fr": "ch." },
       "fulfillment": "to-confirm",
@@ -58,10 +58,10 @@
       "category": "merch",
       "title": { "en": "Farm cap", "fr": "Casquette de la ferme" },
       "description": {
-        "en": "A canvas cap for sunny days and questionable calls at home plate. Our umpire accepts payment in corn.",
-        "fr": "Une casquette en toile pour le soleil et les décisions douteuses au marbre. Notre arbitre se fait payer en maïs."
+        "en": "A plain canvas cap with a curved brim.",
+        "fr": "Une casquette en toile unie à visière courbée."
       },
-      "image": "/photos/shop/farm-cap-preview.webp",
+      "image": "/photos/shop/farm-cap.webp",
       "sampleUnitCents": 2400,
       "unit": { "en": "each", "fr": "ch." },
       "fulfillment": "to-confirm"
@@ -71,10 +71,10 @@
       "category": "merch",
       "title": { "en": "Farm tote bag", "fr": "Sac fourre-tout de la ferme" },
       "description": {
-        "en": "A canvas tote for your market haul. Our accountant counted twelve rubber chickens. We count thirteen.",
-        "fr": "Un sac en toile pour le marché. Notre comptable a compté douze poulets en caoutchouc. Nous, treize."
+        "en": "A reusable canvas bag for market days.",
+        "fr": "Un sac en toile réutilisable pour les jours de marché."
       },
-      "image": "/photos/shop/market-tote-preview.webp",
+      "image": "/photos/shop/market-tote.webp",
       "sampleUnitCents": 1800,
       "unit": { "en": "each", "fr": "ch." },
       "fulfillment": "to-confirm"
