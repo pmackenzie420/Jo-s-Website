@@ -1,8 +1,11 @@
 import { Suspense, lazy, useEffect, useState } from 'react';
-import { Routes, Route } from 'react-router-dom';
+import { Routes, Route, Navigate } from 'react-router-dom';
 import Layout from '../layouts/BoxedLayout';
 import MainGate from '../components/MainGate';
 import SeoManager from '../components/SeoManager';
+import LayingHensFaq from '../pages/faq/LayingHensFaq';
+import DayOldChicksFaq from '../pages/faq/DayOldChicksFaq';
+import LambsFaq from '../pages/faq/LambsFaq';
 import Home from '../pages/Home';
 import Prices from '../pages/Prices';
 import Products from '../pages/Products';
@@ -83,6 +86,10 @@ export default function DesktopApp() {
           <Route path="/prices" element={<Prices lang={lang} />} />
           <Route path="/products" element={<Products lang={lang} />} />
           <Route path="/products/checkout" element={<ProductCheckout lang={lang} />} />
+          <Route path="/faq" element={<Navigate to="/faq/laying-hens" replace />} />
+          <Route path="/faq/laying-hens" element={<LayingHensFaq lang={lang} />} />
+          <Route path="/faq/day-old-chicks" element={<DayOldChicksFaq lang={lang} />} />
+          <Route path="/faq/lambs" element={<LambsFaq lang={lang} />} />
           <Route path="/contact" element={<Contact lang={lang} />} />
           <Route path="/privacy" element={<Privacy lang={lang} />} />
           <Route path="/order" element={<Order lang={lang} />} />

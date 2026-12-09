@@ -46,6 +46,45 @@ const ROUTE_METADATA = {
     en: { title: `Farm Shop order request | ${SITE_NAME}`, description: 'Send an unpaid product order request to the farm.' },
     fr: { title: `Demande de commande en boutique | ${SITE_NAME}`, description: 'Envoyez une demande de commande sans paiement à la ferme.' }
   },
+  '/faq/laying-hens': {
+    robots: 'noindex, nofollow',
+    en: {
+      title: `Laying Hens for Sale in Bristol and Hemmingford, QC | ${SITE_NAME}`,
+      description:
+        'Looking to buy laying hens near Bristol and Hemmingford? Les Fermes Soulard answers your common questions about breeds, age, availability, and how to order.'
+    },
+    fr: {
+      title: `Poules pondeuses à vendre près de Bristol et Hemmingford, QC | ${SITE_NAME}`,
+      description:
+        "Vous cherchez des poules pondeuses près de Bristol et Hemmingford? Les Fermes Soulard répond à vos questions sur les races, l'âge, la disponibilité et comment commander."
+    }
+  },
+  '/faq/day-old-chicks': {
+    robots: 'noindex, nofollow',
+    en: {
+      title: `Day-Old Chicks for Sale in Bristol and Hemmingford, QC | ${SITE_NAME}`,
+      description:
+        'Buying day-old chicks near Bristol and Hemmingford, QC? Les Fermes Soulard answers your common questions about breeds, availability, minimum orders, and pickup.'
+    },
+    fr: {
+      title: `Poussins d'un jour à vendre près de Bristol et Hemmingford, QC | ${SITE_NAME}`,
+      description:
+        "Achetez des poussins d'un jour près de Bristol et Hemmingford. Les Fermes Soulard répond à vos questions sur les races, la disponibilité, les commandes minimales et le ramassage."
+    }
+  },
+  '/faq/lambs': {
+    robots: 'noindex, nofollow',
+    en: {
+      title: `Lambs for Sale in Bristol and Hemmingford, QC | ${SITE_NAME}`,
+      description:
+        'Looking to buy lambs near Bristol and Hemmingford, QC? Les Fermes Soulard answers your common questions about breeds, availability, deposits, and pickup.'
+    },
+    fr: {
+      title: `Agneaux à vendre près de Bristol et Hemmingford, QC | ${SITE_NAME}`,
+      description:
+        "Vous cherchez des agneaux à vendre près de Bristol et Hemmingford? Les Fermes Soulard répond à vos questions sur les races, la disponibilité, les dépôts et le ramassage."
+    }
+  },
   '/contact': {
     robots: 'index, follow',
     en: {
