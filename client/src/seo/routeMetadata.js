@@ -34,11 +34,11 @@ const ROUTE_METADATA = {
     robots: 'index, follow',
     en: {
       title: `Farm Shop | ${SITE_NAME}`,
-      description: 'Browse fresh meat and farm merchandise and send an order request to Les Fermes Soulard.'
+      description: 'Browse fresh meat and merchandise and send an order request to Les Fermes Soulard.'
     },
     fr: {
       title: `Boutique | ${SITE_NAME}`,
-      description: 'Découvrez les viandes fraîches et les articles de la ferme et envoyez une demande de commande aux Fermes Soulard.'
+      description: 'Découvrez les viandes fraîches et les articles promotionnels et envoyez une demande de commande aux Fermes Soulard.'
     }
   },
   '/products/checkout': {
