@@ -225,8 +225,8 @@ html::before {
 .boxed-footer-logo { max-width: 100%; object-fit: contain; }
 
 @media (max-width: 800px) {
-  html:has(.site-header--shop),
-  body:has(.site-header--shop) {
+  html:has(.site-header),
+  body:has(.site-header) {
     overflow-x: clip;
   }
 

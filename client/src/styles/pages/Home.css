@@ -260,6 +260,11 @@
 }
 
 .cta-primary {
+  width: max-content;
+  min-width: min(260px, 100%);
+  max-width: 100%;
+  white-space: normal;
+  padding-inline: clamp(12px, 4vw, 32px);
   background: var(--color-accent);
   color: #ffffff;
   border: 2px solid transparent;
