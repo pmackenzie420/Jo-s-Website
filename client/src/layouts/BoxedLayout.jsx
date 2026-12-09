@@ -88,7 +88,6 @@ export default function BoxedLayout({ lang, setLang }) {
           >
             84 Rte 148, Bristol, QC
           </a>
-          <Link to="/faq" className="footer-privacy-link">FAQ</Link>
           <Link to="/privacy" className="footer-privacy-link">
             {privacyLabel}
           </Link>

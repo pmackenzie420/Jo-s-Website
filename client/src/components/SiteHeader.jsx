@@ -137,8 +137,15 @@ export default function SiteHeader({ lang, setLang, cartCount, openCart }) {
     }, [mobileStickyState.enabled]);
 
     const pathname = location.pathname.replace(/\/+$/, '') || '/';
-    const activeSection = { '/checkout': '/order', '/success': '/order', '/products/checkout': '/products' }[pathname] || pathname;
-    const navLinks = [['/', t.nav_home], ['/prices', t.nav_prices], ['/order', t.nav_order], ['/products', t.nav_products]];
+    const sectionByPath = { '/checkout': '/order', '/success': '/order', '/products/checkout': '/products' };
+    const activeSection = pathname.startsWith('/faq/') ? '/faq' : sectionByPath[pathname] || pathname;
+    const navLinks = [
+        ['/', t.nav_home],
+        ['/prices', t.nav_prices],
+        ['/order', t.nav_order],
+        ['/products', t.nav_products],
+        ['/faq', 'FAQ']
+    ];
     const renderLinks = (mobile = false) => navLinks.map(([path, label]) => (
         <Link key={path} to={path} onClick={mobile ? handleNavClick : undefined}
             className={`nav-link${mobile ? ' mobile-nav-link' : ''}${activeSection === path ? ' active' : ''}`}
