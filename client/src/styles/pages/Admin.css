@@ -1,5 +1,6 @@
 :root {
   --admin-bg: #ffffff;
+  --admin-workspace: #f4f4f7;
   --admin-surface: #ffffff;
   --admin-ink: #1a1a1a;
   --admin-muted: #4a4a4a;
@@ -9,6 +10,8 @@
   --admin-accent: #e65100;
   --admin-danger: #c62828;
   --admin-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+  --admin-card-padding: 24px;
+  --admin-section-gap: 20px;
   --admin-radius: var(--radius-xs);
   --admin-font-body: 'IBM Plex Sans', 'Segoe UI', sans-serif;
   --admin-font-display: 'IBM Plex Sans', 'Segoe UI', sans-serif;
@@ -215,7 +218,7 @@ body.admin-modal-open .admin-main {
 .admin-stack {
   display: flex;
   flex-direction: column;
-  gap: 18px;
+  gap: var(--admin-section-gap);
 }
 
 .admin-panel,
@@ -223,14 +226,10 @@ body.admin-modal-open .admin-main {
   background: var(--admin-surface);
   border-radius: var(--admin-radius);
   border: 1px solid var(--admin-border);
-  box-shadow: none;
-  padding: 24px;
+  padding: var(--admin-card-padding);
 }
 
-.pickup-day {
-  margin-bottom: 24px;
-  box-shadow: var(--admin-shadow);
-}
+.pickup-day { box-shadow: var(--admin-shadow); }
 
 .pickup-card-grid {
   display: grid;
@@ -2073,16 +2072,12 @@ body.admin-modal-open .admin-main {
   }
 
   .admin-main {
+    --admin-card-padding: 16px;
+    --admin-section-gap: 24px;
     padding: 12px 12px calc(20px + env(safe-area-inset-bottom));
+    background-color: var(--admin-workspace);
   }
 
-  .admin-main-pickups {
-    padding-inline: 0;
-    gap: 0;
-    background-color: #f4f4f7;
-  }
-
-  .admin-main:not(.admin-main-pickups) .pickup-day { margin-inline: 0; }
   .admin-main .admin-stack { min-width: 0; }
   .admin-main .pickup-location-header { flex-wrap: wrap; overflow-wrap: anywhere; }
   .admin-main .pickup-location-header > * { min-width: 0; }
@@ -2161,35 +2156,39 @@ body.admin-modal-open .admin-main {
     font-size: 16px;
   }
 
-  .admin-panel {
-    padding: 20px;
-    border-radius: 0;
-    border-left: none;
-    border-right: none;
+  .admin-main :is(.admin-panel, .pickup-day, .admin-action-card, .stonks-card) {
+    border-radius: var(--radius-md);
     background: var(--admin-surface);
-    box-shadow: none;
-  }
-
-  .pickups-stack {
-    gap: 0;
-  }
-
-  .pickup-day,
-  .admin-action-card,
-  .stonks-card {
-    padding: 0;
-    border-radius: 8px;
-    border: 1px solid var(--admin-border);
-    background: var(--admin-surface);
-    box-shadow: 0 1px 3px rgba(0,0,0,0.08);
-    margin: 0 12px 24px;
+    box-shadow: 0 1px 3px rgb(0 0 0 / 8%);
     overflow: hidden;
   }
 
+  .admin-main .pickup-day { padding: 0; }
+
   .admin-action-card {
     padding: 12px;
-    margin-bottom: 24px;
+    border: 1px solid var(--admin-border);
   }
+
+  .admin-main .admin-panel > .panel-header {
+    margin: calc(-1 * var(--admin-card-padding)) calc(-1 * var(--admin-card-padding)) var(--admin-card-padding);
+    padding: 16px 16px 14px;
+    border-bottom: 1px solid var(--admin-border);
+  }
+
+  .admin-main :is(.panel-title, .admin-page-title) {
+    margin: 0;
+    font-size: 18px;
+    font-weight: 700;
+    line-height: 1.2;
+  }
+
+  .admin-main :is(.panel-subtitle, .admin-page-subtitle) {
+    margin: 6px 0 0;
+    line-height: 1.4;
+  }
+
+  .pickup-past-list { padding: 0 16px 16px; }
 
   .stonks-card {
     padding: 20px 16px;
@@ -2216,6 +2215,7 @@ body.admin-modal-open .admin-main {
   }
 
   .pickup-location-header {
+    margin-bottom: 0;
     padding: 16px 16px 14px;
     background: var(--admin-surface);
     border-bottom: 1px solid var(--admin-border);
@@ -2321,9 +2321,9 @@ body.admin-modal-open .admin-main {
   .admin-pricing .pricing-tier-row:last-child { border-bottom: none; }
   .admin-pricing .pricing-save-row { align-self: stretch; width: auto; }
 
-  .product-request-card {
+  .admin-main .product-request-card {
     grid-template-columns: minmax(0, 1fr);
-    padding-bottom: 16px;
+    padding-bottom: var(--admin-card-padding);
     overflow-wrap: anywhere;
   }
   .product-request-card .pickup-location-header { display: grid; }

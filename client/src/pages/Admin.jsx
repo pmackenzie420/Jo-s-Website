@@ -271,12 +271,7 @@ export default function Admin() {
           </div>
         </header>
 
-        <main
-          ref={main}
-          className={`admin-main ${
-            activeTab === 'pickups' || activeTab === 'stock' ? 'admin-main-pickups' : ''
-          }`}
-        >
+        <main ref={main} className="admin-main">
           {activeTab === 'pickups' && (
             <AdminPickupsPage
               dataLoading={dataLoading}
