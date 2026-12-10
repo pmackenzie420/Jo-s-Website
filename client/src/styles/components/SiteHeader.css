@@ -256,18 +256,25 @@
 }
 
 @media (max-width: 800px) {
-  .site-header { display: contents; }
+  .site-header {
+    position: static;
+    z-index: 40;
+  }
 
-  .green-top-bar {
+  .site-header.mobile-sticky-enabled {
     position: sticky;
     top: 0;
-    z-index: 40;
-    padding-block: 2px;
+    transform: translateY(calc(var(--mobile-sticky-progress, 0) * -108%));
+    transition: transform 0.28s cubic-bezier(0.22, 0.61, 0.36, 1);
+    will-change: transform;
   }
 
   .green-bar-content {
-    gap: clamp(.25rem, 1.25vw, .75rem);
-    padding-inline: clamp(.5rem, 3vw, 1.25rem);
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    text-align: left;
+    padding: 0 20px;
   }
 
   .white-header-content {
@@ -310,10 +317,7 @@
 
   .menu-toggle {
     display: inline-flex;
-    flex: none;
   }
-
-  .menu-bar { background: var(--color-white); }
 
   .mobile-menu {
     display: block;
@@ -321,20 +325,8 @@
     right: 12px;
   }
 
-  .mobile-menu.open {
-    max-height: 75dvh;
-    overflow-y: auto;
-  }
-
   .lang-toggle {
     margin-left: 0;
-    font-size: clamp(.75rem, 3.6vw, .875rem);
-    white-space: nowrap;
-  }
-
-  .mobile-contact-link {
-    font-size: clamp(.75rem, 3.6vw, .8125rem);
-    white-space: nowrap;
   }
 
   .mobile-contact {
@@ -370,13 +362,35 @@
 .nav-cart span { font-size: 14px; font-variant-numeric: tabular-nums; }
 .nav-cart:hover { background: rgba(255,255,255,.12); }
 .nav-cart:focus-visible { outline-color: white; }
-.green-bar-content .nav-cart { display: none; }
+.mobile-header-actions { display: none; }
+
 @media (max-width: 800px) {
-  .green-bar-content .nav-cart { display: inline-flex; flex: none; margin-left: 0; }
+  .green-top-bar { padding-block: 2px; }
+  .green-bar-content { gap: 12px; }
+  .white-header .logo-link { min-width: 0; }
+  .white-header .header-logo { max-width: 100%; }
+
+  .mobile-header-actions {
+    display: flex;
+    flex: none;
+    align-items: center;
+    gap: .25rem;
+  }
+
+  .mobile-header-actions .nav-cart {
+    margin: 0;
+    min-width: 44px;
+    padding-inline: 4px;
+    color: var(--color-accent);
+  }
+
+  .mobile-header-actions .nav-cart:hover { background: var(--color-accent-soft); }
+  .mobile-header-actions .nav-cart:focus-visible { outline-color: var(--color-accent); }
 }
 @media (min-width: 801px) and (max-width: 1020px) {
   .brown-nav-content { gap: 16px; padding-inline: 22px; }
 }
 @media (max-width: 380px) {
-  .nav-cart { min-width: 44px; padding-inline: 2px; gap: 3px; }
+  .green-bar-content { gap: 6px; padding-inline: 12px; }
+  .lang-toggle { white-space: nowrap; }
 }

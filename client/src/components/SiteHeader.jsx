@@ -23,16 +23,124 @@ const contentMap = {
     }
 };
 
+const MOBILE_STICKY_HIDE_SCROLL_Y = 260;
+const MOBILE_STICKY_SLIDE_DISTANCE = 120;
+const MOBILE_STICKY_PROGRESS_EPSILON = 0.01;
+
 export default function SiteHeader({ lang, setLang, cartCount, openCart }) {
     const t = contentMap[lang];
     const location = useLocation();
-    const pathname = location.pathname.replace(/\/+$/, '') || '/';
     const [isMenuOpen, setIsMenuOpen] = useState(false);
+    const [mobileStickyState, setMobileStickyState] = useState({
+        enabled: true,
+        progress: 0
+    });
+
+    useEffect(() => {
+        if (typeof window === 'undefined') {
+            return;
+        }
+
+        const mediaQuery = window.matchMedia('(max-width: 800px)');
+        const getDocumentScrollTop = () => {
+            const scrollingElement = document.scrollingElement;
+            return window.pageYOffset
+                || window.scrollY
+                || scrollingElement?.scrollTop
+                || document.documentElement.scrollTop
+                || document.body.scrollTop
+                || 0;
+        };
+
+        const updateMobileStickyState = (scrollTop = getDocumentScrollTop()) => {
+            if (!mediaQuery.matches) {
+                setMobileStickyState((previousState) => (
+                    previousState.enabled || previousState.progress !== 0
+                        ? { enabled: false, progress: 0 }
+                        : previousState
+                ));
+                return;
+            }
+            const slideProgress = Math.max(
+                0,
+                Math.min(
+                    1,
+                    (scrollTop - MOBILE_STICKY_HIDE_SCROLL_Y) / MOBILE_STICKY_SLIDE_DISTANCE
+                )
+            );
+            const shouldDisableSticky = scrollTop >= (MOBILE_STICKY_HIDE_SCROLL_Y + MOBILE_STICKY_SLIDE_DISTANCE);
+            const nextState = {
+                enabled: !shouldDisableSticky,
+                progress: slideProgress
+            };
+
+            setMobileStickyState((previousState) => {
+                if (
+                    previousState.enabled === nextState.enabled
+                    && Math.abs(previousState.progress - nextState.progress) < MOBILE_STICKY_PROGRESS_EPSILON
+                ) {
+                    return previousState;
+                }
+                return nextState;
+            });
+        };
+
+        const updateFromWindowScroll = () => {
+            updateMobileStickyState(getDocumentScrollTop());
+        };
+
+        const updateFromCapturedScroll = (event) => {
+            const target = event.target;
+            const targetScrollTop = (
+                target
+                && target !== document
+                && target !== document.documentElement
+                && target !== document.body
+                && typeof target.scrollTop === 'number'
+            ) ? target.scrollTop : 0;
+
+            updateMobileStickyState(Math.max(targetScrollTop, getDocumentScrollTop()));
+        };
+
+        updateFromWindowScroll();
+        window.addEventListener('scroll', updateFromWindowScroll, { passive: true });
+        document.addEventListener('scroll', updateFromCapturedScroll, true);
+        window.addEventListener('resize', updateFromWindowScroll);
+        window.addEventListener('orientationchange', updateFromWindowScroll);
+        const intervalId = window.setInterval(updateFromWindowScroll, 150);
+
+        const onMediaChange = () => updateFromWindowScroll();
+        if (typeof mediaQuery.addEventListener === 'function') {
+            mediaQuery.addEventListener('change', onMediaChange);
+        } else {
+            mediaQuery.addListener(onMediaChange);
+        }
+
+        return () => {
+            window.removeEventListener('scroll', updateFromWindowScroll);
+            document.removeEventListener('scroll', updateFromCapturedScroll, true);
+            window.removeEventListener('resize', updateFromWindowScroll);
+            window.removeEventListener('orientationchange', updateFromWindowScroll);
+            window.clearInterval(intervalId);
+            if (typeof mediaQuery.removeEventListener === 'function') {
+                mediaQuery.removeEventListener('change', onMediaChange);
+            } else {
+                mediaQuery.removeListener(onMediaChange);
+            }
+        };
+    }, []);
+
+    useEffect(() => {
+        if (!mobileStickyState.enabled) {
+            setIsMenuOpen(false);
+        }
+    }, [mobileStickyState.enabled]);
 
     useEffect(() => {
         setIsMenuOpen(false);
     }, [location.key]);
 
+    const pathname = location.pathname.replace(/\/+$/, '') || '/';
     const sectionByPath = { '/checkout': '/order', '/success': '/order', '/products/checkout': '/products' };
     const activeSection = pathname.startsWith('/faq/') ? '/faq' : sectionByPath[pathname] || pathname;
     const navLinks = [
@@ -64,30 +172,11 @@ export default function SiteHeader({ lang, setLang, cartCount, openCart }) {
         <span aria-hidden="true">{cartCount}</span>
     </button>;
 
-    const menuButton = (
-        <button
-            className="menu-toggle"
-            type="button"
-            aria-label={lang === 'fr' ? 'Menu de navigation' : 'Navigation menu'}
-            aria-expanded={isMenuOpen}
-            aria-controls="mobile-menu"
-            onClick={() => setIsMenuOpen((open) => !open)}
-        >
-            <span className="menu-bar" />
-            <span className="menu-bar" />
-            <span className="menu-bar" />
-        </button>
-    );
-    const mobileMenu = (
-        <div id="mobile-menu" inert={!isMenuOpen} className={`mobile-menu ${isMenuOpen ? 'open' : ''}`}>
-            <nav className="mobile-nav-links">
-                {renderLinks(true)}
-            </nav>
-        </div>
-    );
-
     return (
-        <header className={`site-header${pathname === '/products' ? ' site-header--shop' : ''}`}>
+        <header
+            className={`site-header ${mobileStickyState.enabled ? 'mobile-sticky-enabled' : ''}`}
+            style={{ '--mobile-sticky-progress': mobileStickyState.progress }}
+        >
             {/* ROW 1: GREEN BAR with language and mobile actions */}
             <div className="green-top-bar">
                 <div className="green-bar-content">
@@ -115,10 +204,7 @@ export default function SiteHeader({ lang, setLang, cartCount, openCart }) {
                             {t.contact}
                         </Link>
                     </div>
-                    {cartButton}
-                    {menuButton}
                 </div>
-                {mobileMenu}
             </div>
 
             {/* ROW 2: WHITE HEADER with Logo (Left) and Contact Info (Right) */}
@@ -128,6 +214,22 @@ export default function SiteHeader({ lang, setLang, cartCount, openCart }) {
                     <Link to="/" className="logo-link">
                         <img src="/LOGO.png" alt="Les Fermes Soulard S.E.N.C." className="header-logo" />
                     </Link>
+
+                    <div className="mobile-header-actions">
+                        {cartButton}
+                        <button
+                            className="menu-toggle"
+                            type="button"
+                            aria-label={lang === 'fr' ? 'Menu de navigation' : 'Navigation menu'}
+                            aria-expanded={isMenuOpen}
+                            aria-controls="mobile-menu"
+                            onClick={() => setIsMenuOpen((open) => !open)}
+                        >
+                            <span className="menu-bar" />
+                            <span className="menu-bar" />
+                            <span className="menu-bar" />
+                        </button>
+                    </div>
 
                     {/* Contact Info Right */}
                     <div className="contact-section">
@@ -157,6 +259,12 @@ export default function SiteHeader({ lang, setLang, cartCount, openCart }) {
                         </a>
                     </div>
                 </div>
+            </div>
+
+            <div id="mobile-menu" inert={!isMenuOpen} className={`mobile-menu ${isMenuOpen ? 'open' : ''}`}>
+                <nav className="mobile-nav-links">
+                    {renderLinks(true)}
+                </nav>
             </div>
 
             {/* ROW 3: BROWN NAVIGATION BAR */}
