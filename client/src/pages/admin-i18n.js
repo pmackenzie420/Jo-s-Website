@@ -12,18 +12,15 @@ const ADMIN_STRINGS = {
   'tab.productOrders':      { en: 'Product Requests', fr: 'Demandes de produits' },
 
   'pricing.title':          { en: 'Price list settings', fr: 'Tarifs' },
-  'pricing.note':           { en: 'Changes affect new quotes and orders. Existing orders keep their saved prices.', fr: 'Les changements touchent les nouveaux devis et commandes. Les commandes existantes gardent leurs prix enregistrés.' },
   'pricing.loading':        { en: 'Loading prices...', fr: 'Chargement des prix...' },
   'pricing.loadError':      { en: 'Could not load prices.', fr: 'Impossible de charger les prix.' },
   'pricing.previewReadOnly': { en: 'The current backend does not support price editing yet. These are the saved defaults; changes cannot be saved in this preview.', fr: 'Le serveur actuel ne permet pas encore de modifier les prix. Voici les tarifs par défaut; les changements ne peuvent pas être enregistrés dans cet aperçu.' },
   'pricing.saveError':      { en: 'Could not save prices.', fr: 'Impossible d’enregistrer les prix.' },
+  'pricing.invalidPrice':   { en: 'Enter a price between $0.01 and $100,000 with at most two decimal places.', fr: 'Entrez un prix de 0,01 $ à 100 000 $ avec au plus deux décimales.' },
   'pricing.saved':          { en: 'Prices saved.', fr: 'Prix enregistrés.' },
   'pricing.saving':         { en: 'Saving...', fr: 'Enregistrement...' },
   'pricing.save':           { en: 'Save prices', fr: 'Enregistrer les prix' },
-  'pricing.addTier':        { en: 'Add quantity tier', fr: 'Ajouter un palier' },
-  'pricing.removeTier':     { en: 'Remove quantity tier', fr: 'Supprimer le palier' },
   'pricing.publicLabel':    { en: 'Quantity', fr: 'Quantité' },
-  'pricing.minimumQuantity': { en: 'Starts at', fr: 'À partir de' },
   'pricing.unitPrice':      { en: 'Unit price', fr: 'Prix unitaire' },
 
   // Login

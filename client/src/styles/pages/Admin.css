@@ -353,12 +353,15 @@ body.admin-modal-open .admin-main {
 
 .pricing-tier-row {
   display: grid;
-  grid-template-columns: minmax(100px, 1fr) minmax(110px, 1fr) minmax(140px, 1fr) auto;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 10rem);
   align-items: end;
   gap: 12px;
   padding: 12px 0;
   border-bottom: 1px solid var(--admin-border);
 }
+
+.pricing-tier-row:last-child { border-bottom: none; }
+.admin-pricing > .admin-page-title { margin: 0; }
 
 .pricing-tier-range,
 .pricing-tier-field {
@@ -399,17 +402,6 @@ body.admin-modal-open .admin-main {
 
 .admin-error { color: var(--admin-danger); }
 .admin-success { color: var(--admin-brand); }
-
-@media (max-width: 640px) {
-  .pricing-tier-row {
-    grid-template-columns: 1fr 1fr;
-  }
-
-  .pricing-tier-range {
-    grid-column: 1 / -1;
-  }
-}
-
 
 .admin-button {
   min-height: 44px;
@@ -2310,15 +2302,8 @@ body.admin-modal-open .admin-main {
   .date-actions-row { flex-wrap: wrap; }
   .date-change-panel { grid-template-columns: minmax(0, 1fr); }
 
-  .admin-pricing .pricing-tiers {
-    gap: 0;
-    padding-inline: 16px;
-  }
-  .admin-pricing .pricing-tier-row {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-  .admin-pricing .pricing-tier-range { grid-column: 1 / -1; }
-  .admin-pricing .pricing-tier-row:last-child { border-bottom: none; }
+  .admin-pricing .pricing-tiers { padding-inline: var(--admin-card-padding); }
+  .pricing-tier-row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .admin-pricing .pricing-save-row { align-self: stretch; width: auto; }
 
   .admin-main .product-request-card {
