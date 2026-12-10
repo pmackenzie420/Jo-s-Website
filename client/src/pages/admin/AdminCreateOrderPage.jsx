@@ -9,6 +9,7 @@ import {
   getLocalizedProductName
 } from '../admin-utils';
 import { t, tf } from '../admin-i18n';
+import usePricingRules from '../../hooks/usePricingRules';
 import { formatPhone, normalizePhone } from '../../hooks/useForm';
 import {
   getTierPrice,
@@ -45,6 +46,7 @@ export default function AdminCreateOrderPage({
   adminLanguage,
   onCreateOrder
 }) {
+  const pricingRules = usePricingRules();
   const [pickupKey, setPickupKey] = useState('');
   const [customer, setCustomer] = useState({
     name: '',
@@ -146,7 +148,7 @@ export default function AdminCreateOrderPage({
         total
       };
     });
-  }, [hens, qtyByHenId, pickupStocks, pickupReserved, pickupLocation, adminLanguage]);
+  }, [hens, qtyByHenId, pickupStocks, pickupReserved, pickupLocation, adminLanguage, pricingRules]);
 
   const orderItems = useMemo(
     () => lineItems.filter((row) => Number.isFinite(row.qty) && row.qty > 0),
@@ -452,7 +454,7 @@ export default function AdminCreateOrderPage({
                 <div className="pickup-location-title" style={{ fontSize: 16 }}>
                   {t('create.items', adminLanguage)}
                 </div>
-                <div className="admin-table" style={{ marginTop: 10 }}>
+                <div className="admin-table admin-create-items">
                   <div className="admin-table-row admin-table-header">
                     <div>{t('create.product', adminLanguage)}</div>
                     <div>{t('create.reserved', adminLanguage)}</div>
@@ -464,25 +466,30 @@ export default function AdminCreateOrderPage({
                   </div>
                   {lineItems.map((row) => (
                     <div key={row.id} className="admin-table-row">
-                      <div style={{ fontWeight: 600 }}>{row.displayName}</div>
-                      <div>{row.reserved}</div>
-                      <div>{row.available}</div>
-                      <div>{row.total}</div>
+                      <div className="admin-create-item-name">{row.displayName}</div>
+                      <div><span className="admin-create-mobile-label">{t('create.reserved', adminLanguage)}</span>{row.reserved}</div>
+                      <div><span className="admin-create-mobile-label">{t('create.available', adminLanguage)}</span>{row.available}</div>
+                      <div><span className="admin-create-mobile-label">{t('create.total', adminLanguage)}</span>{row.total}</div>
                       <div>
+                        <span className="admin-create-mobile-label">{t('create.qty', adminLanguage)}</span>
                         <input
                           type="number"
                           inputMode="numeric"
                           min="0"
-                          className="admin-input"
-                          style={{ width: 90 }}
+                          className="admin-input admin-create-item-qty"
+                          aria-label={t('create.qty', adminLanguage) + ' · ' + row.displayName}
                           value={row.qty === 0 ? '' : row.qty}
                           placeholder="0"
                           onFocus={(event) => event.target.select()}
                           onChange={(event) => handleQtyChange(row.id, event.target.value)}
                         />
                       </div>
-                      <div>{row.qty > 0 ? formatCurrency(row.unitCents / 100) : ''}</div>
-                      <div>{row.qty > 0 ? formatCurrency(row.lineCents / 100) : ''}</div>
+                      <div>
+                        {row.qty > 0 && <><span className="admin-create-mobile-label">{t('create.unit', adminLanguage)}</span>{formatCurrency(row.unitCents / 100)}</>}
+                      </div>
+                      <div>
+                        {row.qty > 0 && <><span className="admin-create-mobile-label">{t('create.line', adminLanguage)}</span>{formatCurrency(row.lineCents / 100)}</>}
+                      </div>
                     </div>
                   ))}
                 </div>

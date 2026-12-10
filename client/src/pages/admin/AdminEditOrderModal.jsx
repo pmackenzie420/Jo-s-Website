@@ -1,3 +1,4 @@
+import usePricingRules from '../../hooks/usePricingRules';
 import { useEffect, useMemo, useState } from 'react';
 import {
   LOCATION_LABELS,
@@ -185,6 +186,7 @@ export default function AdminEditOrderModal({
   onClose,
   onSave
 }) {
+  const pricingRules = usePricingRules();
   const [pickupKey, setPickupKey] = useState('');
   const [paidAmount, setPaidAmount] = useState('');
   const [paymentType, setPaymentType] = useState('full');
@@ -282,7 +284,7 @@ export default function AdminEditOrderModal({
         lineCents: stored?.lineCents ?? (fallbackUnitCents * qty)
       };
     }),
-    [sourceOrderItems, storedPriceById]
+    [sourceOrderItems, storedPriceById, pricingRules]
   );
   const sourceDepositInfo = useMemo(
     () => getDepositInfoForItems(sourceLineItems),
@@ -392,6 +394,7 @@ export default function AdminEditOrderModal({
     });
   }, [
     editableProducts,
+    pricingRules,
     adminLanguage,
     pickupLocation,
     pickupMatchesSource,

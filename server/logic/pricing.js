@@ -2,8 +2,56 @@ const pool = require('../db');
 const { parseOrderItems } = require('../utils/helpers');
 const PRICING_RULES = require('../../shared/pricing-rules.json');
 
-const CATEGORY_LIST = Array.isArray(PRICING_RULES?.categories)
-    ? PRICING_RULES.categories
+let ACTIVE_PRICING_RULES = PRICING_RULES;
+
+const getPricingRules = () => JSON.parse(JSON.stringify(ACTIVE_PRICING_RULES));
+
+const normalizeEditablePricingRules = (candidate) => {
+    const defaults = Array.isArray(PRICING_RULES?.categories) ? PRICING_RULES.categories : [];
+    const supplied = Array.isArray(candidate?.categories) ? candidate.categories : [];
+    if (supplied.length !== defaults.length) return null;
+
+    const categories = defaults.map((category) => {
+        const update = supplied.find((item) => item?.key === category.key);
+        if (!update || !Array.isArray(update.tiers) || update.tiers.length < 1 || update.tiers.length > 20) {
+            return null;
+        }
+        const seen = new Set();
+        const tiers = update.tiers.map((tier) => {
+            const minQty = Number(tier?.minQty);
+            const unitCents = Number(tier?.unitCents);
+            if (
+                !Number.isInteger(minQty) || minQty < 1 || minQty > 1_000_000
+                || !Number.isInteger(unitCents) || unitCents < 1 || unitCents > 10_000_000
+                || seen.has(minQty)
+            ) return null;
+            seen.add(minQty);
+            return { minQty, unitCents };
+        });
+        if (tiers.some((tier) => !tier)) return null;
+        return { ...category, tiers: tiers.sort((a, b) => b.minQty - a.minQty) };
+    });
+    if (categories.some((category) => !category)) return null;
+    return { ...PRICING_RULES, categories };
+};
+
+const setPricingRules = (rules) => {
+    const normalized = normalizeEditablePricingRules(rules);
+    if (!normalized) throw new Error('Invalid pricing rules.');
+    ACTIVE_PRICING_RULES = normalized;
+    return getPricingRules();
+};
+
+const loadPricingRules = async (client) => {
+    const result = await client.query(
+        "SELECT rules FROM pricing_settings WHERE setting_key = 'current'"
+    );
+    if (result.rows[0]?.rules) setPricingRules(result.rows[0].rules);
+    return getPricingRules();
+};
+
+const CATEGORY_LIST = () => Array.isArray(ACTIVE_PRICING_RULES?.categories)
+    ? ACTIVE_PRICING_RULES.categories
     : [];
 
 const normalizeName = (value) => {
@@ -14,7 +62,7 @@ const normalizeName = (value) => {
 const findCategoryByName = (name) => {
     const normalized = normalizeName(name);
     if (!normalized) return null;
-    return CATEGORY_LIST.find((category) =>
+    return CATEGORY_LIST().find((category) =>
         (category?.keywords || []).some((keyword) =>
             normalized.includes(String(keyword).toLowerCase())
         )
@@ -22,7 +70,7 @@ const findCategoryByName = (name) => {
 };
 
 const findCategoryByKey = (key) =>
-    CATEGORY_LIST.find((category) => category?.key === key) || null;
+    CATEGORY_LIST().find((category) => category?.key === key) || null;
 
 const getUnitCentsFromCategory = (category, quantity) => {
     const qty = Number(quantity);
@@ -134,6 +182,10 @@ const getOrderSummary = async (orderId) => {
 };
 
 module.exports = {
+    getPricingRules,
+    normalizeEditablePricingRules,
+    setPricingRules,
+    loadPricingRules,
     calculateItemPrice,
     isLohmannHenName,
     isMeatHenName,
