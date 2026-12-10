@@ -41,6 +41,11 @@ const {
     sendTrackedEmailMessage,
     verifyManagedEmailAddress
 } = require('../logic/email-ops');
+const {
+    getPricingRules,
+    normalizeEditablePricingRules,
+    setPricingRules
+} = require('../logic/pricing');
 
 const ADMIN_ALLOWED_ORDER_STATUSES = new Set([
     'reserved',
@@ -2597,6 +2602,87 @@ const registerAdminRoutes = (app, deps) => {
             return res.json(payload);
         } catch (err) {
             return sendServerError(res, err, 'Failed to load admin metadata');
+        }
+    });
+
+    app.get('/api/admin/pricing-rules', checkAuth, (req, res) => {
+        return res.json(getPricingRules());
+    });
+
+    app.put('/api/admin/pricing-rules', checkAuth, async (req, res) => {
+        const normalizedRules = normalizeEditablePricingRules(req.body?.rules);
+        if (!normalizedRules) {
+            return res.status(400).json({ error: 'Enter valid quantity tiers and prices.' });
+        }
+        try {
+            const beforeRules = getPricingRules();
+            await pool.query(
+                `INSERT INTO pricing_settings (setting_key, rules, updated_at)
+                 VALUES ('current', $1::jsonb, NOW())
+                 ON CONFLICT (setting_key) DO UPDATE
+                 SET rules = EXCLUDED.rules, updated_at = NOW()`,
+                [JSON.stringify(normalizedRules)]
+            );
+            setPricingRules(normalizedRules);
+            const requestMeta = getRequestMetadata(req);
+            await recordAdminAuditAction(pool, {
+                actionType: 'pricing_rules_update',
+                targetType: 'pricing_rules',
+                targetId: 'current',
+                adminIdentifier: getAdminIdentifier(req),
+                requestId: requestMeta.requestId,
+                before: { categories: beforeRules.categories },
+                after: { categories: normalizedRules.categories },
+                ip: requestMeta.ip,
+                userAgent: requestMeta.userAgent
+            });
+            return res.json({ success: true, rules: normalizedRules });
+        } catch (err) {
+            return sendServerError(res, err, 'Failed to update pricing rules');
+        }
+    });
+
+    app.get('/api/admin/product-orders', checkAuth, async (req, res) => {
+        try {
+            const result = await pool.query(
+                `SELECT id, customer_name, customer_email, customer_phone, customer_address,
+                        language, items, pickup_location, pickup_date, delivery_preference,
+                        notes, status, created_at, updated_at
+                 FROM product_orders
+                 ORDER BY created_at DESC
+                 LIMIT 250`
+            );
+            return res.json(result.rows);
+        } catch (err) {
+            return sendServerError(res, err, 'Failed to load product order requests');
+        }
+    });
+
+    app.put('/api/admin/product-orders/:id/status', checkAuth, async (req, res) => {
+        const validStatuses = new Set(['pending', 'contacted', 'confirmed', 'completed', 'cancelled']);
+        const status = String(req.body?.status || '').trim().toLowerCase();
+        if (!validStatuses.has(status)) return res.status(400).json({ error: 'Invalid request status.' });
+        try {
+            const result = await pool.query(
+                `UPDATE product_orders SET status = $1, updated_at = NOW()
+                 WHERE id = $2::uuid RETURNING id, status, updated_at`,
+                [status, req.params.id]
+            );
+            if (!result.rows.length) return res.status(404).json({ error: 'Product order request not found.' });
+            const requestMeta = getRequestMetadata(req);
+            await recordAdminAuditAction(pool, {
+                actionType: 'product_order_status_update',
+                targetType: 'product_order',
+                targetId: result.rows[0].id,
+                adminIdentifier: getAdminIdentifier(req),
+                requestId: requestMeta.requestId,
+                after: { status },
+                ip: requestMeta.ip,
+                userAgent: requestMeta.userAgent
+            });
+            return res.json(result.rows[0]);
+        } catch (err) {
+            return sendServerError(res, err, 'Failed to update product order request');
         }
     });
 

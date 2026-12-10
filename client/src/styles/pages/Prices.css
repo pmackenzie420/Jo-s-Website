@@ -1,15 +1,4 @@
-.prices-container {
-  max-width: var(--content-width);
-  margin: 40px auto;
-  padding: 0 20px;
-}
-
-.prices-title {
-  text-align: center;
-  margin-bottom: 40px;
-  font-size: 32px;
-  letter-spacing: 2px;
-}
+.prices-title { margin-bottom: 40px; }
 
 .pickup-box {
   border: var(--border-default);
@@ -121,15 +110,8 @@
 }
 
 @media (max-width: 800px) {
-  .prices-container {
-    margin: 24px auto;
-    padding: 0 16px;
-  }
-
   .prices-title {
     margin-bottom: 24px;
-    font-size: 24px;
-    letter-spacing: 1px;
   }
 
   .pickup-box {

@@ -1,0 +1,83 @@
+{
+  "products": [
+    {
+      "sku": "farm-whole-chicken",
+      "category": "meat",
+      "title": { "en": "Whole chicken", "fr": "Poulet entier" },
+      "description": {
+        "en": "A whole bird for roasting. Tell us your preferred weight in the notes at checkout.",
+        "fr": "Un poulet à rôtir. Indiquez le poids souhaité dans les notes à la caisse."
+      },
+      "image": "/photos/shop/whole-chicken.webp",
+      "sampleUnitCents": 2500,
+      "unit": { "en": "each", "fr": "ch." },
+      "fulfillment": "pickup"
+    },
+    {
+      "sku": "farm-chicken-pack",
+      "category": "meat",
+      "title": { "en": "Family chicken pack", "fr": "Paquet familial de poulet" },
+      "description": {
+        "en": "A mix of cuts for the barbecue or roasting pan.",
+        "fr": "Un assortiment de morceaux pour le barbecue ou la rôtissoire."
+      },
+      "image": "/photos/shop/family-pack.webp",
+      "sampleUnitCents": 3200,
+      "unit": { "en": "pack", "fr": "paquet" },
+      "fulfillment": "pickup"
+    },
+    {
+      "sku": "farm-chicken-breast",
+      "category": "meat",
+      "title": { "en": "Chicken breast pack", "fr": "Paquet de poitrines de poulet" },
+      "description": {
+        "en": "Breast portions for the skillet or grill.",
+        "fr": "Des portions de poitrine à cuire à la poêle ou sur le gril."
+      },
+      "image": "/photos/shop/chicken-breast.webp",
+      "sampleUnitCents": 1800,
+      "unit": { "en": "pack", "fr": "paquet" },
+      "fulfillment": "pickup"
+    },
+    {
+      "sku": "soulard-chicken-shirt",
+      "category": "merch",
+      "title": { "en": "Chicken farm T-shirt", "fr": "T-shirt de la ferme" },
+      "description": {
+        "en": "A cotton tee with a small hen on the chest.",
+        "fr": "Un t-shirt en coton avec une petite poule sur la poitrine."
+      },
+      "image": "/photos/shop/hen-tee.webp",
+      "sampleUnitCents": 2800,
+      "unit": { "en": "each", "fr": "ch." },
+      "fulfillment": "to-confirm",
+      "options": { "en": ["S", "M", "L", "XL"], "fr": ["P", "M", "G", "TG"] }
+    },
+    {
+      "sku": "soulard-chicken-cap",
+      "category": "merch",
+      "title": { "en": "Farm cap", "fr": "Casquette de la ferme" },
+      "description": {
+        "en": "A plain canvas cap with a curved brim.",
+        "fr": "Une casquette en toile unie à visière courbée."
+      },
+      "image": "/photos/shop/farm-cap.webp",
+      "sampleUnitCents": 2400,
+      "unit": { "en": "each", "fr": "ch." },
+      "fulfillment": "to-confirm"
+    },
+    {
+      "sku": "soulard-chicken-tote",
+      "category": "merch",
+      "title": { "en": "Farm tote bag", "fr": "Sac fourre-tout de la ferme" },
+      "description": {
+        "en": "A reusable canvas bag for market days.",
+        "fr": "Un sac en toile réutilisable pour les jours de marché."
+      },
+      "image": "/photos/shop/market-tote.webp",
+      "sampleUnitCents": 1800,
+      "unit": { "en": "each", "fr": "ch." },
+      "fulfillment": "to-confirm"
+    }
+  ]
+}

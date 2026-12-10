@@ -1,5 +1,7 @@
 import { Link, Outlet, useLocation } from 'react-router-dom';
-import { useEffect } from 'react';
+import { useEffect, useRef } from 'react';
+import ProductCartDrawer from '../components/ProductCartDrawer';
+import useProductCart from '../hooks/useProductCart';
 import SiteHeader from '../components/SiteHeader';
 import { CHECKOUT_STORAGE_KEYS } from '../constants/checkout';
 import { LINKS } from '../constants/links';
@@ -9,6 +11,10 @@ import '../styles/layouts/boxed.css';
 export default function BoxedLayout({ lang, setLang }) {
   const location = useLocation();
   useHeartbeat();
+  const shop = useProductCart();
+  const drawer = useRef(null);
+  const count = Object.values(shop.cart).reduce((sum, line) => sum + line.qty, 0);
+  useEffect(() => { drawer.current?.close(); }, [location.pathname]);
   const isOrderPage = location.pathname.startsWith('/order');
   const privacyLabel = lang === 'fr' ? 'Confidentialité' : 'Privacy';
   useEffect(() => {
@@ -29,7 +35,8 @@ export default function BoxedLayout({ lang, setLang }) {
 
   return (
     <>
-      <SiteHeader lang={lang} setLang={setLang} />
+      <SiteHeader lang={lang} setLang={setLang} cartCount={count} openCart={() => drawer.current.showModal()} />
+      <ProductCartDrawer drawer={drawer} lang={lang} cart={shop.cart} quantity={shop.quantity} count={count} />
 
       {/* 1. MAIN WRAPPER */}
       <div className={`page-wrapper${isOrderPage ? ' page-wrapper--order' : ''}`}>
@@ -39,7 +46,7 @@ export default function BoxedLayout({ lang, setLang }) {
 
           {/* --- Main Content (Outlet) --- */}
           <div>
-            <Outlet />
+            <Outlet context={shop} />
           </div>
 
           <div className="page-questions-banner">

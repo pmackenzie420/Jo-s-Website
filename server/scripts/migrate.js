@@ -4,6 +4,10 @@ const { ensurePickupDateNotesSchema } = require('../logic/pickup');
 const { ensureOrderCustomerSnapshotsSchema } = require('../logic/order-customer-snapshots');
 const { ensureAuditOpsSchema } = require('../logic/audit-ops');
 const { ensureEmailOpsSchema } = require('../logic/email-ops');
+const DEFAULT_PRICING_RULES = JSON.parse(readFileSync(
+    path.join(__dirname, '../../shared/pricing-rules.json'),
+    'utf8'
+));
 
 const migrations = [
     ['001-existing-runtime-schema', async (client) => {
@@ -22,6 +26,21 @@ const migrations = [
     }],
     ['002-confirmation-outbox', (client) => client.query(
         readFileSync(path.join(__dirname, '../migrations/confirmation-outbox.sql'), 'utf8')
+    )],
+    ['003-admin-pricing-rules', async (client) => {
+        await client.query(readFileSync(
+            path.join(__dirname, '../migrations/admin-pricing-rules.sql'),
+            'utf8'
+        ));
+        await client.query(
+            `INSERT INTO pricing_settings (setting_key, rules)
+             VALUES ('current', $1::jsonb)
+             ON CONFLICT (setting_key) DO NOTHING`,
+            [JSON.stringify(DEFAULT_PRICING_RULES)]
+        );
+    }],
+    ['004-product-orders', (client) => client.query(
+        readFileSync(path.join(__dirname, '../migrations/product-orders.sql'), 'utf8')
     )]
 ];
 

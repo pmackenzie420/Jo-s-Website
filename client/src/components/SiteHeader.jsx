@@ -7,16 +7,18 @@ import '../styles/components/SiteHeader.css';
 const contentMap = {
     en: {
         alert: "Reservation required for any purchase.",
-        nav_home: "HOME",
-        nav_prices: "PRICE LIST",
-        nav_order: "ORDER ONLINE",
+        nav_home: "Home",
+        nav_prices: "Price List",
+        nav_products: "Farm Shop",
+        nav_order: "Live Animals",
         contact: "Contact us",
     },
     fr: {
         alert: "Réservation nécessaire pour tout achat.",
-        nav_home: "ACCUEIL",
-        nav_prices: "LISTE DE PRIX",
-        nav_order: "COMMANDER",
+        nav_home: "Accueil",
+        nav_prices: "Liste de prix",
+        nav_products: "Boutique",
+        nav_order: "Animaux vivants",
         contact: "Contactez-nous",
     }
 };
@@ -25,7 +27,7 @@ const MOBILE_STICKY_HIDE_SCROLL_Y = 260;
 const MOBILE_STICKY_SLIDE_DISTANCE = 120;
 const MOBILE_STICKY_PROGRESS_EPSILON = 0.01;
 
-export default function SiteHeader({ lang, setLang }) {
+export default function SiteHeader({ lang, setLang, cartCount, openCart }) {
     const t = contentMap[lang];
     const location = useLocation();
     const [isMenuOpen, setIsMenuOpen] = useState(false);
@@ -134,26 +136,52 @@ export default function SiteHeader({ lang, setLang }) {
         }
     }, [mobileStickyState.enabled]);
 
-    // Check if link is active
-    const isActive = (path) => location.pathname === path ? 'active' : '';
+    useEffect(() => {
+        setIsMenuOpen(false);
+    }, [location.key]);
+
+    const pathname = location.pathname.replace(/\/+$/, '') || '/';
+    const sectionByPath = { '/checkout': '/order', '/success': '/order', '/products/checkout': '/products' };
+    const activeSection = pathname.startsWith('/faq/') ? '/faq' : sectionByPath[pathname] || pathname;
+    const navLinks = [
+        ['/', t.nav_home],
+        ['/prices', t.nav_prices],
+        ['/order', t.nav_order],
+        ['/products', t.nav_products],
+        ['/faq', 'FAQ']
+    ];
+    const renderLinks = (mobile = false) => navLinks.map(([path, label]) => (
+        <Link key={path} to={path} onClick={mobile ? handleNavClick : undefined}
+            className={`nav-link${mobile ? ' mobile-nav-link' : ''}${activeSection === path ? ' active' : ''}`}
+            aria-current={pathname === path ? 'page' : activeSection === path ? 'location' : undefined}>
+            {label}
+        </Link>
+    ));
 
     const handleNavClick = () => {
         setIsMenuOpen(false);
     };
+
+    const cartButton = <button type="button" className="nav-cart" aria-haspopup="dialog" aria-controls="product-cart"
+        aria-label={lang === 'fr' ? `Panier de produits (${cartCount})` : `Product cart (${cartCount})`}
+        onClick={() => { setIsMenuOpen(false); openCart(); }}>
+        <span className="nav-cart-icon" aria-hidden="true">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+                <path d="M3 10h18l-2 9H5l-2-9ZM7 10l4-6m6 6-4-6M9 13v3m6-3v3" />
+            </svg>
+            {cartCount > 0 && <span className="nav-cart-count">{cartCount}</span>}
+        </span>
+    </button>;
 
     return (
         <header
             className={`site-header ${mobileStickyState.enabled ? 'mobile-sticky-enabled' : ''}`}
             style={{ '--mobile-sticky-progress': mobileStickyState.progress }}
         >
-            {/* ROW 1: GREEN BAR with Language Selector (Right) */}
+            {/* ROW 1: GREEN BAR with language and mobile actions */}
             <div className="green-top-bar">
                 <div className="green-bar-content">
-                    <div className="mobile-contact">
-                        <Link to="/contact" className="mobile-contact-link">
-                            {t.contact}
-                        </Link>
-                    </div>
                     <div className="lang-toggle">
                         <button
                             type="button"
@@ -173,6 +201,11 @@ export default function SiteHeader({ lang, setLang }) {
                             English
                         </button>
                     </div>
+                    <div className="mobile-contact">
+                        <Link to="/contact" className="mobile-contact-link">
+                            {t.contact}
+                        </Link>
+                    </div>
                 </div>
             </div>
 
@@ -184,18 +217,21 @@ export default function SiteHeader({ lang, setLang }) {
                         <img src="/LOGO.png" alt="Les Fermes Soulard S.E.N.C." className="header-logo" />
                     </Link>
 
-                    <button
-                        className="menu-toggle"
-                        type="button"
-                        aria-label="Toggle navigation menu"
-                        aria-expanded={isMenuOpen}
-                        aria-controls="mobile-menu"
-                        onClick={() => setIsMenuOpen((open) => !open)}
-                    >
-                        <span className="menu-bar" />
-                        <span className="menu-bar" />
-                        <span className="menu-bar" />
-                    </button>
+                    <div className="mobile-header-actions">
+                        {cartButton}
+                        <button
+                            className="menu-toggle"
+                            type="button"
+                            aria-label={lang === 'fr' ? 'Menu de navigation' : 'Navigation menu'}
+                            aria-expanded={isMenuOpen}
+                            aria-controls="mobile-menu"
+                            onClick={() => setIsMenuOpen((open) => !open)}
+                        >
+                            <span className="menu-bar" />
+                            <span className="menu-bar" />
+                            <span className="menu-bar" />
+                        </button>
+                    </div>
 
                     {/* Contact Info Right */}
                     <div className="contact-section">
@@ -227,20 +263,17 @@ export default function SiteHeader({ lang, setLang }) {
                 </div>
             </div>
 
-            <div id="mobile-menu" className={`mobile-menu ${isMenuOpen ? 'open' : ''}`}>
+            <div id="mobile-menu" inert={!isMenuOpen} className={`mobile-menu ${isMenuOpen ? 'open' : ''}`}>
                 <nav className="mobile-nav-links">
-                    <Link to="/" className={`nav-link mobile-nav-link ${isActive('/')}`} onClick={handleNavClick}>{t.nav_home}</Link>
-                    <Link to="/prices" className={`nav-link mobile-nav-link ${isActive('/prices')}`} onClick={handleNavClick}>{t.nav_prices}</Link>
-                    <Link to="/order" className={`nav-link mobile-nav-link ${isActive('/order')}`} onClick={handleNavClick}>{t.nav_order}</Link>
+                    {renderLinks(true)}
                 </nav>
             </div>
 
             {/* ROW 3: BROWN NAVIGATION BAR */}
             <nav className="brown-nav-bar">
                 <div className="brown-nav-content">
-                    <Link to="/" className={`nav-link ${isActive('/')}`}>{t.nav_home}</Link>
-                    <Link to="/prices" className={`nav-link ${isActive('/prices')}`}>{t.nav_prices}</Link>
-                    <Link to="/order" className={`nav-link ${isActive('/order')}`}>{t.nav_order}</Link>
+                    {renderLinks()}
+                    {cartButton}
                 </div>
             </nav>
         </header>

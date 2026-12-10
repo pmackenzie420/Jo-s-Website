@@ -16,12 +16,12 @@
       "dest": "/"
     },
     {
-      "src": "^/(prices|contact|privacy|order|checkout|success|admin)/+$",
+      "src": "^/(prices|products|products/checkout|faq(?:/(?:laying-hens|day-old-chicks|lambs))?|contact|privacy|order|checkout|success|admin)/+$",
       "status": 308,
       "dest": "/$1"
     },
     {
-      "src": "^/(admin|checkout|success)$",
+      "src": "^/(admin|checkout|success|faq(?:/(?:laying-hens|day-old-chicks|lambs))?)$",
       "headers": {
         "x-robots-tag": "noindex, nofollow"
       },
@@ -31,7 +31,7 @@
       "handle": "filesystem"
     },
     {
-      "src": "^/(prices|contact|privacy|order|checkout|success|admin)$",
+      "src": "^/(prices|products|products/checkout|faq(?:/(?:laying-hens|day-old-chicks|lambs))?|contact|privacy|order|checkout|success|admin)$",
       "dest": "/index.html"
     }
   ]

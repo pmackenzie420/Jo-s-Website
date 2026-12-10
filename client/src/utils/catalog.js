@@ -1,8 +1,43 @@
 import PRICING_RULES from '../../../shared/pricing-rules.json';
+import { API_URL } from '../constants/api';
 
-const CATEGORY_LIST = Array.isArray(PRICING_RULES?.categories)
-  ? PRICING_RULES.categories
+let ACTIVE_PRICING_RULES = PRICING_RULES;
+let CATEGORY_LIST = Array.isArray(ACTIVE_PRICING_RULES?.categories)
+  ? ACTIVE_PRICING_RULES.categories
   : [];
+const pricingRulesListeners = new Set();
+
+const getPricingRules = () => ACTIVE_PRICING_RULES;
+
+const subscribeToPricingRules = (listener) => {
+  pricingRulesListeners.add(listener);
+  return () => pricingRulesListeners.delete(listener);
+};
+
+const setPricingRules = (rules) => {
+  if (!Array.isArray(rules?.categories) || rules.categories.length !== CATEGORY_LIST.length) return false;
+  ACTIVE_PRICING_RULES = rules;
+  CATEGORY_LIST = rules.categories;
+  pricingRulesListeners.forEach((listener) => listener());
+  return true;
+};
+
+const loadPricingRules = async () => {
+  const controller = new AbortController();
+  const timeout = window.setTimeout(() => controller.abort(), 2500);
+  try {
+    const response = await fetch(`${API_URL}/pricing-rules`, {
+      cache: 'no-store',
+      signal: controller.signal
+    });
+    if (!response.ok) return false;
+    return setPricingRules(await response.json());
+  } catch {
+    return false;
+  } finally {
+    window.clearTimeout(timeout);
+  }
+};
 
 const normalizeName = (value) => {
   if (typeof value !== 'string') return '';
@@ -80,4 +115,8 @@ export {
   getDepositEligibleMinQty,
   getDepositRequiredAboveQty,
   getDepositRate,
+  getPricingRules,
+  setPricingRules,
+  loadPricingRules,
+  subscribeToPricingRules,
 };

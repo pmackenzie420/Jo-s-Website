@@ -1,4 +1,6 @@
 const ADMIN_STRINGS = {
+  'nav.sections':           { en: 'Admin sections', fr: 'Sections de l’administration' },
+
   // Tabs
   'tab.pickups':            { en: 'Pickups',        fr: 'Ramassages' },
   'tab.stock':              { en: 'Stock',           fr: 'Inventaire' },
@@ -6,6 +8,19 @@ const ADMIN_STRINGS = {
   'tab.create':             { en: 'Create Order',    fr: 'Créer commande' },
   'tab.search':             { en: 'Search',          fr: 'Recherche' },
   'tab.email':              { en: 'Email',           fr: 'Courriel' },
+  'tab.pricing':            { en: 'Prices',          fr: 'Prix' },
+  'tab.productOrders':      { en: 'Product Requests', fr: 'Demandes de produits' },
+
+  'pricing.loading':        { en: 'Loading prices...', fr: 'Chargement des prix...' },
+  'pricing.loadError':      { en: 'Could not load prices.', fr: 'Impossible de charger les prix.' },
+  'pricing.previewReadOnly': { en: 'The current backend does not support price editing yet. These are the saved defaults; changes cannot be saved in this preview.', fr: 'Le serveur actuel ne permet pas encore de modifier les prix. Voici les tarifs par défaut; les changements ne peuvent pas être enregistrés dans cet aperçu.' },
+  'pricing.saveError':      { en: 'Could not save prices.', fr: 'Impossible d’enregistrer les prix.' },
+  'pricing.invalidPrice':   { en: 'Enter a price between $0.01 and $100,000 with at most two decimal places.', fr: 'Entrez un prix de 0,01 $ à 100 000 $ avec au plus deux décimales.' },
+  'pricing.saved':          { en: 'Prices saved.', fr: 'Prix enregistrés.' },
+  'pricing.saving':         { en: 'Saving...', fr: 'Enregistrement...' },
+  'pricing.save':           { en: 'Save prices', fr: 'Enregistrer les prix' },
+  'pricing.publicLabel':    { en: 'Quantity', fr: 'Quantité' },
+  'pricing.unitPrice':      { en: 'Unit price', fr: 'Prix unitaire' },
 
   // Login
   'login.title':            { en: 'L.F.S Admin',    fr: 'L.F.S Admin' },

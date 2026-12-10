@@ -30,6 +30,61 @@ const ROUTE_METADATA = {
         'Consultez la liste de prix 2026 pour les poules pretes a pondre, les poussins a chair Ross et les depots pour agneaux vivants.'
     }
   },
+  '/products': {
+    robots: 'index, follow',
+    en: {
+      title: `Farm Shop | ${SITE_NAME}`,
+      description: 'Browse fresh meat and merchandise and send an order request to Les Fermes Soulard.'
+    },
+    fr: {
+      title: `Boutique | ${SITE_NAME}`,
+      description: 'Découvrez les viandes fraîches et les articles promotionnels et envoyez une demande de commande aux Fermes Soulard.'
+    }
+  },
+  '/products/checkout': {
+    robots: 'noindex, nofollow',
+    en: { title: `Farm Shop order request | ${SITE_NAME}`, description: 'Send an unpaid product order request to the farm.' },
+    fr: { title: `Demande de commande en boutique | ${SITE_NAME}`, description: 'Envoyez une demande de commande sans paiement à la ferme.' }
+  },
+  '/faq/laying-hens': {
+    robots: 'noindex, nofollow',
+    en: {
+      title: `Laying Hens for Sale in Bristol and Hemmingford, QC | ${SITE_NAME}`,
+      description:
+        'Looking to buy laying hens near Bristol and Hemmingford? Les Fermes Soulard answers your common questions about breeds, age, availability, and how to order.'
+    },
+    fr: {
+      title: `Poules pondeuses à vendre près de Bristol et Hemmingford, QC | ${SITE_NAME}`,
+      description:
+        "Vous cherchez des poules pondeuses près de Bristol et Hemmingford? Les Fermes Soulard répond à vos questions sur les races, l'âge, la disponibilité et comment commander."
+    }
+  },
+  '/faq/day-old-chicks': {
+    robots: 'noindex, nofollow',
+    en: {
+      title: `Day-Old Chicks for Sale in Bristol and Hemmingford, QC | ${SITE_NAME}`,
+      description:
+        'Buying day-old chicks near Bristol and Hemmingford, QC? Les Fermes Soulard answers your common questions about breeds, availability, minimum orders, and pickup.'
+    },
+    fr: {
+      title: `Poussins d'un jour à vendre près de Bristol et Hemmingford, QC | ${SITE_NAME}`,
+      description:
+        "Achetez des poussins d'un jour près de Bristol et Hemmingford. Les Fermes Soulard répond à vos questions sur les races, la disponibilité, les commandes minimales et le ramassage."
+    }
+  },
+  '/faq/lambs': {
+    robots: 'noindex, nofollow',
+    en: {
+      title: `Lambs for Sale in Bristol and Hemmingford, QC | ${SITE_NAME}`,
+      description:
+        'Looking to buy lambs near Bristol and Hemmingford, QC? Les Fermes Soulard answers your common questions about breeds, availability, deposits, and pickup.'
+    },
+    fr: {
+      title: `Agneaux à vendre près de Bristol et Hemmingford, QC | ${SITE_NAME}`,
+      description:
+        "Vous cherchez des agneaux à vendre près de Bristol et Hemmingford? Les Fermes Soulard répond à vos questions sur les races, la disponibilité, les dépôts et le ramassage."
+    }
+  },
   '/contact': {
     robots: 'index, follow',
     en: {
@@ -59,25 +114,25 @@ const ROUTE_METADATA = {
   '/order': {
     robots: 'index, follow',
     en: {
-      title: `Order Online | ${SITE_NAME}`,
+      title: `Live Animals | ${SITE_NAME}`,
       description:
         'Reserve hens, broiler chicks, and lambs online with pickup scheduling from Les Fermes Soulard.'
     },
     fr: {
-      title: `Commander En Ligne | ${SITE_NAME}`,
+      title: `Animaux vivants | ${SITE_NAME}`,
       description:
-        'Reservez en ligne des poules, des poussins a chair et des agneaux avec selection du lieu et de la date de ramassage.'
+        'Réservez vos poules, poussins à chair et agneaux et choisissez votre lieu et votre date de ramassage.'
     }
   },
   '/checkout': {
     robots: 'noindex, nofollow',
     en: {
       title: `Checkout | ${SITE_NAME}`,
-      description: 'Secure checkout for Les Fermes Soulard online orders.'
+      description: 'Complete your live animal reservation with Les Fermes Soulard.'
     },
     fr: {
       title: `Paiement | ${SITE_NAME}`,
-      description: 'Paiement securise pour les commandes en ligne de Les Fermes Soulard.'
+      description: 'Finalisez votre réservation d’animaux vivants auprès des Fermes Soulard.'
     }
   },
   '/success': {

@@ -4,6 +4,7 @@
       "key": "layer",
       "keywords": ["lohmann", "ready-to-lay", "white ready"],
       "tiers": [
+        { "minQty": 100, "unitCents": 1460 },
         { "minQty": 50, "unitCents": 1460 },
         { "minQty": 13, "unitCents": 1600 },
         { "minQty": 6, "unitCents": 1775 },

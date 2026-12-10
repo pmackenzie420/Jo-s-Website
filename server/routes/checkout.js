@@ -8,6 +8,7 @@ const {
     buildOrderConfirmResponse
 } = require('../logic/checkout-service');
 const { logError } = require('../utils/logger');
+const PRODUCT_CATALOG = require('../../shared/products-catalog.json');
 
 const registerCheckoutRoutes = (app, deps) => {
     const {
@@ -127,6 +128,79 @@ const registerCheckoutRoutes = (app, deps) => {
             });
         } catch (err) {
             return sendServerError(res, err, 'Email verification failed');
+        }
+    });
+
+    app.post('/api/product-orders', checkoutLimiter, async (req, res) => {
+        try {
+            const customer = req.body?.customer || {};
+            const name = sanitizeText(customer.name, 200);
+            const email = sanitizeText(customer.email, 320).toLowerCase();
+            const phone = sanitizeText(customer.phone, 50);
+            const address = sanitizeText(customer.address, 300);
+            const notes = sanitizeText(req.body?.notes, 1000);
+            const deliveryPreference = sanitizeText(req.body?.deliveryPreference, 250);
+            const language = normalizeLanguage(req.body?.language);
+            if (!name || phone.replace(/\D/g, '').length < 7 || !isValidEmail(email)) {
+                return res.status(400).json({ error: language === 'fr'
+                    ? 'Veuillez fournir un nom, un téléphone et un courriel valides.'
+                    : 'Enter a valid name, phone number, and email.' });
+            }
+            if (!Array.isArray(req.body?.items) || req.body.items.length < 1 || req.body.items.length > 20) {
+                return res.status(400).json({ error: language === 'fr' ? 'Votre panier est vide ou invalide.' : 'Your cart is empty or invalid.' });
+            }
+            const catalogBySku = new Map(PRODUCT_CATALOG.products.map((product) => [product.sku, product]));
+            const requestItems = [];
+            for (const rawItem of req.body.items) {
+                const product = catalogBySku.get(String(rawItem?.sku || ''));
+                const quantity = Number(rawItem?.quantity);
+                if (!product || !Number.isInteger(quantity) || quantity < 1 || quantity > 99) {
+                    return res.status(400).json({ error: language === 'fr' ? 'Un produit ou une quantité est invalide.' : 'A product or quantity is invalid.' });
+                }
+                const option = sanitizeText(rawItem?.option, 20);
+                const validOptions = [...(product.options?.en || []), ...(product.options?.fr || [])];
+                if (validOptions.length && !validOptions.includes(option)) {
+                    return res.status(400).json({ error: language === 'fr' ? 'Veuillez choisir une taille valide.' : 'Choose a valid size.' });
+                }
+                requestItems.push({
+                    sku: product.sku,
+                    category: product.category,
+                    title: product.title[language] || product.title.en,
+                    quantity,
+                    option: option || null,
+                    sampleUnitCents: product.sampleUnitCents,
+                    unit: product.unit[language] || product.unit.en
+                });
+            }
+            const hasMeat = requestItems.some((item) => item.category === 'meat');
+            const pickup = req.body?.pickup || {};
+            const pickupLocation = hasMeat ? sanitizeText(pickup.location, 40) : null;
+            const pickupDate = hasMeat ? sanitizeText(pickup.date, 10) : null;
+            if (hasMeat) {
+                if (!['hemmingford', 'bristol'].includes(pickupLocation) || !/^\d{4}-\d{2}-\d{2}$/.test(pickupDate || '')) {
+                    return res.status(400).json({ error: language === 'fr' ? 'Choisissez un lieu et une date de ramassage.' : 'Choose a pickup location and date.' });
+                }
+                const dateResult = await pool.query(
+                    `SELECT id FROM pickup_dates
+                     WHERE is_active = true AND date_value = $1::date AND location = $2 AND date_value >= CURRENT_DATE
+                     ORDER BY created_at ASC, id ASC LIMIT 1`,
+                    [pickupDate, pickupLocation]
+                );
+                if (!dateResult.rows.length) {
+                    return res.status(400).json({ error: language === 'fr' ? 'Cette date de ramassage n’est plus disponible.' : 'That pickup date is no longer available.' });
+                }
+            }
+            const result = await pool.query(
+                `INSERT INTO product_orders
+                    (customer_name, customer_email, customer_phone, customer_address, language,
+                     items, pickup_location, pickup_date, delivery_preference, notes)
+                 VALUES ($1, $2, $3, $4, $5, $6::jsonb, $7, $8::date, $9, $10)
+                 RETURNING id, created_at`,
+                [name, email, phone, address || null, language, JSON.stringify(requestItems), pickupLocation, pickupDate, deliveryPreference || null, notes || null]
+            );
+            return res.status(201).json({ reference: result.rows[0].id, receivedAt: result.rows[0].created_at });
+        } catch (err) {
+            return sendServerError(res, err, 'Failed to submit product order request');
         }
     });
 

@@ -19,6 +19,7 @@ const { logInfo, logError } = require('./utils/logger');
 const { createRequestOriginGuard } = require('./middleware/request-origin');
 const {
     calculateItemPrice,
+    loadPricingRules,
     isLohmannHenName,
     getMinimumOrderQuantity,
     getDepositEligibleMinQty,
@@ -505,8 +506,17 @@ const runConfirmationSweep = async () => {
     }
 };
 
-app.listen(port, () => {
-    logInfo(`Server on port ${port}`);
-    setInterval(runConfirmationSweep, 60_000).unref();
-    void runConfirmationSweep();
-});
+const startServer = async () => {
+    try {
+        await loadPricingRules(pool);
+    } catch (err) {
+        logError('Failed to load saved pricing rules; using defaults', err);
+    }
+    app.listen(port, () => {
+        logInfo(`Server on port ${port}`);
+        setInterval(runConfirmationSweep, 60_000).unref();
+        void runConfirmationSweep();
+    });
+};
+
+void startServer();

@@ -1,0 +1,96 @@
+.farm-masthead {
+  text-align: center;
+}
+
+.farm-masthead h1 {
+  margin: 0;
+  padding-bottom: clamp(16px, 3vw, 24px);
+  border-bottom: var(--border-soft);
+  letter-spacing: normal;
+}
+
+.farm-department { margin-top: 18px; }
+.farm-department + .farm-department { margin-top: 32px; }
+.farm-department h2 { margin: 0 0 10px; font-size: 21px; }
+.farm-grid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 25px clamp(16px,2vw,26px); }
+.farm-tile { min-width: 0; display: flex; flex-direction: column; }
+.farm-tile > img { width: 100%; height: auto; aspect-ratio: 1.45; object-fit: cover; border-radius: var(--radius-xs); background: var(--color-surface-subtle); }
+.farm-tile-heading { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 4px 8px; margin-top: 12px; }
+.farm-tile h3 { margin: 0; font-size: 18px; line-height: 1.25; }
+.farm-price { white-space: nowrap; }
+.farm-price small { font-size: 13px; color: var(--color-text-muted); font-weight: 400; }
+.farm-tile p { color: var(--color-text-muted); margin: 6px 0 12px; font-size: 14px; line-height: 1.45; }
+.farm-tile-actions { margin-top: auto; }
+.farm-tile-actions select { display: block; width: 100%; margin-bottom: 8px; }
+.farm-buy-control {
+  width: 100%;
+  min-height: 3rem;
+  font-size: .875rem;
+  line-height: 1.25;
+}
+
+.shop-add.primary-order-button {
+  min-height: 3rem;
+  font-size: .875rem;
+  line-height: 1.25;
+  text-transform: none;
+}
+
+.farm-cart-stepper {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: stretch;
+  border-radius: var(--radius-md);
+  background: var(--color-accent);
+  color: var(--color-white);
+  font-weight: 700;
+}
+
+.farm-cart-stepper span {
+  align-self: center;
+  text-align: center;
+}
+
+.farm-cart-stepper button {
+  display: grid;
+  place-items: center;
+  min-inline-size: 2.75rem;
+  min-block-size: 2.75rem;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-md);
+  background: transparent;
+  color: inherit;
+  font-size: 1.125rem;
+  cursor: pointer;
+}
+
+.farm-cart-stepper button:disabled { opacity: .5; cursor: not-allowed; }
+.farm-cart-stepper button:enabled:hover { background: rgb(0 0 0 / 12%); }
+.farm-cart-stepper button:focus-visible,
+.shop-add.primary-order-button:focus-visible {
+  outline: 2px solid var(--color-white);
+  outline-offset: -4px;
+}
+
+@media (max-width: 800px) {
+  .farm-tile > img { aspect-ratio: 4 / 3; }
+  [data-product="farm-whole-chicken"] > img { object-position: center 23%; }
+  [data-product="soulard-chicken-cap"] > img { object-position: center 39%; }
+  :is([data-product="soulard-chicken-shirt"], [data-product="soulard-chicken-tote"]) > img {
+    object-fit: contain;
+  }
+}
+
+@media (min-width: 751px) and (max-width: 1050px) {
+  .farm-tile-heading { flex-direction: column; }
+}
+
+@media (max-width: 750px) {
+  .farm-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
+}
+
+@media (max-width: 540px) {
+  .farm-grid { grid-template-columns: minmax(0,1fr); }
+  .farm-department + .farm-department { margin-top: 26px; }
+}
