@@ -18,6 +18,7 @@ const {
 const { logInfo, logError } = require('./utils/logger');
 const {
     calculateItemPrice,
+    loadPricingRules,
     isLohmannHenName,
     getMinimumOrderQuantity,
     getDepositEligibleMinQty,
@@ -528,6 +529,12 @@ const startServer = async () => {
         logError('Failed to ensure email operations schema', err);
         process.exitCode = 1;
         return;
+    }
+
+    try {
+        await loadPricingRules(pool);
+    } catch (err) {
+        logError('Failed to load saved pricing rules; using defaults', err);
     }
 
     app.listen(port, () => logInfo(`Server on port ${port}`));

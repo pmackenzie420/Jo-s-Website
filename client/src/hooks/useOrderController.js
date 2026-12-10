@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
+import usePricingRules from './usePricingRules';
 import { useNavigate } from 'react-router-dom';
 import axios from 'axios';
 import { API_URL } from '../constants/api';
@@ -84,6 +85,7 @@ const buildCartItems = (hens, cart, getStockForHen) => {
 const CART_STORAGE_KEY = 'hen_cart_data';
 
 export default function useOrderController(lang) {
+  const pricingRules = usePricingRules();
   const [hens, setHens] = useState([]);
   const [cart, setCart] = useState(() => {
     if (typeof window === 'undefined') return {};
@@ -314,7 +316,7 @@ export default function useOrderController(lang) {
 
   const cartItems = useMemo(
     () => buildCartItems(hens, cart, getStockForHen),
-    [hens, cart, getStockForHen]
+    [hens, cart, getStockForHen, pricingRules]
   );
 
   const grandTotal = useMemo(

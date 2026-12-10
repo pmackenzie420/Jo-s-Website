@@ -1,5 +1,6 @@
 :root {
   --admin-bg: #ffffff;
+  --admin-workspace: #f4f4f7;
   --admin-surface: #ffffff;
   --admin-ink: #1a1a1a;
   --admin-muted: #4a4a4a;
@@ -9,6 +10,8 @@
   --admin-accent: #e65100;
   --admin-danger: #c62828;
   --admin-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+  --admin-card-padding: 24px;
+  --admin-section-gap: 20px;
   --admin-radius: var(--radius-xs);
   --admin-font-body: 'IBM Plex Sans', 'Segoe UI', sans-serif;
   --admin-font-display: 'IBM Plex Sans', 'Segoe UI', sans-serif;
@@ -215,7 +218,7 @@ body.admin-modal-open .admin-main {
 .admin-stack {
   display: flex;
   flex-direction: column;
-  gap: 18px;
+  gap: var(--admin-section-gap);
 }
 
 .admin-panel,
@@ -223,14 +226,10 @@ body.admin-modal-open .admin-main {
   background: var(--admin-surface);
   border-radius: var(--admin-radius);
   border: 1px solid var(--admin-border);
-  box-shadow: none;
-  padding: 24px;
+  padding: var(--admin-card-padding);
 }
 
-.pickup-day {
-  margin-bottom: 24px;
-  box-shadow: var(--admin-shadow);
-}
+.pickup-day { box-shadow: var(--admin-shadow); }
 
 .pickup-card-grid {
   display: grid;
@@ -348,21 +347,94 @@ body.admin-modal-open .admin-main {
 }
 
 .admin-input,
-.admin-textarea {
+.admin-textarea,
+.admin-select {
   width: 100%;
-  border-radius: var(--admin-radius);
-  border: 1px solid var(--admin-border);
-  padding: 10px 12px;
-  font-size: 14px;
-  background: var(--admin-surface);
+  min-height: 44px;
+  padding: 9px 12px;
+  border: var(--border-default);
+  border-radius: var(--radius-sm);
+  background-color: var(--admin-surface);
   color: var(--admin-ink);
+  font-family: inherit;
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 1.4;
 }
 
-.admin-input:focus,
-.admin-textarea:focus {
-  outline: 2px solid var(--admin-brand-soft);
-  border-color: var(--admin-brand);
+select:is(.admin-input, .admin-select) {
+  appearance: none;
+  padding-right: 36px;
+  background: var(--admin-surface) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%2355514a' stroke-width='1.6'%3E%3Cpath d='m3 6 5 5 5-5'/%3E%3C/svg%3E") no-repeat right 12px center / 16px;
 }
+
+:is(.admin-input, .admin-textarea, .admin-select):disabled {
+  background-color: var(--color-surface-subtle);
+  color: var(--admin-muted);
+  cursor: not-allowed;
+}
+
+:is(.admin-input, .admin-textarea, .admin-select)[aria-invalid="true"] {
+  border-color: var(--admin-danger);
+}
+
+:is(.admin-input, .admin-textarea, .admin-select):enabled:focus {
+  border-color: var(--admin-brand);
+  outline: 2px solid var(--admin-brand);
+  outline-offset: -2px;
+}
+
+.pricing-tier-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 10rem);
+  align-items: end;
+  gap: 12px;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--admin-border);
+}
+
+.pricing-tier-row:last-child { border-bottom: none; }
+.admin-pricing .pickup-location-title { margin: 0; }
+
+.pricing-tier-range,
+.pricing-tier-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  color: var(--admin-muted);
+  font-size: 12px;
+}
+
+.pricing-tier-range strong {
+  color: var(--admin-ink);
+  font-size: 15px;
+}
+
+.pricing-price-input {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.pricing-price-input .admin-input {
+  min-width: 0;
+}
+
+.pricing-save-row {
+  align-self: flex-end;
+  width: min(100%, 240px);
+}
+
+.admin-error,
+.admin-success {
+  padding: 12px 16px;
+  border-radius: var(--admin-radius);
+  background: var(--admin-surface);
+  border: 1px solid var(--admin-border);
+}
+
+.admin-error { color: var(--admin-danger); }
+.admin-success { color: var(--admin-brand); }
 
 .admin-button {
   min-height: 44px;
@@ -433,6 +505,12 @@ body.admin-modal-open .admin-main {
   border-bottom: 1px solid var(--admin-border);
 }
 
+.admin-create-items { margin-top: 10px; }
+.admin-create-item-name { font-weight: 600; }
+.admin-create-item-qty { width: min(100%, 90px); }
+.admin-create-mobile-label,
+.admin-mobile-section { display: none; }
+
 .admin-table-row:last-child {
   border-bottom: none;
 }
@@ -445,14 +523,6 @@ body.admin-modal-open .admin-main {
   color: var(--admin-muted);
 }
 
-.admin-create-order .admin-input:focus,
-.admin-create-order .admin-textarea:focus,
-.admin-create-order .admin-input:focus-visible,
-.admin-create-order .admin-textarea:focus-visible {
-  outline: none;
-  border-color: var(--admin-border);
-  box-shadow: none;
-}
 
 .admin-create-order-actions {
   display: flex;
@@ -485,12 +555,6 @@ body.admin-modal-open .admin-main {
   min-width: 180px;
 }
 
-.admin-table .admin-input:focus,
-.admin-table .admin-textarea:focus {
-  outline: none;
-  border-color: var(--admin-border);
-  box-shadow: none;
-}
 
 .export-button {
   background: var(--admin-brand);
@@ -1455,13 +1519,6 @@ body.admin-modal-open .admin-main {
 
 .admin-select {
   width: 100%;
-  min-height: 44px;
-  padding: 10px 12px;
-  border-radius: var(--admin-radius);
-  border: 1px solid var(--admin-border);
-  background: var(--admin-surface);
-  color: var(--admin-ink);
-  font: inherit;
 }
 
 .email-failed-panel {
@@ -1652,43 +1709,6 @@ body.admin-modal-open .admin-main {
 }
 
 .admin-tab-button.active {
-  color: var(--admin-brand);
-  border-bottom-color: var(--admin-brand);
-}
-
-.admin-nav {
-  position: relative;
-  background: var(--admin-surface);
-  border-top: 1px solid var(--admin-border);
-  display: flex;
-  justify-content: stretch;
-  gap: 0;
-  padding: 0 0 calc(env(safe-area-inset-bottom));
-  z-index: 20;
-  flex-shrink: 0;
-}
-
-.admin-nav-button {
-  flex: 1;
-  min-width: 0;
-  border: none;
-  background: transparent;
-  color: var(--admin-muted);
-  font-size: 11px;
-  font-weight: 600;
-  padding: 10px 4px 12px;
-  cursor: pointer;
-  border-bottom: 3px solid transparent;
-}
-
-.nav-label {
-  display: block;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-
-.admin-nav-button.active {
   color: var(--admin-brand);
   border-bottom-color: var(--admin-brand);
 }
@@ -2045,22 +2065,53 @@ body.admin-modal-open .admin-main {
 }
 
 @media (max-width: 767px) {
+  .admin-topbar {
+    padding: calc(6px + env(safe-area-inset-top)) 12px 6px;
+  }
+
+  .admin-mobile-section {
+    display: block;
+    flex: 1;
+    min-width: 0;
+    font-weight: 700;
+    line-height: 1.2;
+  }
+
+  .admin-language-toggle { flex: none; }
+  .admin-language-toggle-button { min-height: 44px; padding-inline: 6px; }
+
+  .admin-mobile-menu.open {
+    max-height: calc(var(--admin-viewport-height, 100dvh) - 60px - env(safe-area-inset-top) - env(safe-area-inset-bottom));
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+
+  .admin-mobile-nav-button { min-height: 44px; }
+
   .admin-menu-toggle {
     display: inline-flex;
   }
 
-  .admin-mobile-menu {
+  .admin-mobile-menu:not([hidden]) {
     display: block;
   }
 
-  .admin-nav-mobile {
-    display: none;
+  .admin-main {
+    --admin-card-padding: 16px;
+    --admin-section-gap: 24px;
+    padding: 12px 12px calc(20px + env(safe-area-inset-bottom));
+    background-color: var(--admin-workspace);
   }
 
-  .admin-main-pickups {
-    padding: 12px 0;
-    gap: 0;
-    background-color: #f4f4f7;
+  .admin-main .admin-stack { min-width: 0; }
+  .admin-main .pickup-location-header { flex-wrap: wrap; overflow-wrap: anywhere; }
+  .admin-main .pickup-location-header > * { min-width: 0; }
+
+  .admin-main :is(.admin-input, .admin-textarea, .admin-select) { min-width: 0; max-width: 100%; }
+
+  .login-container {
+    align-items: safe center;
+    overflow-y: auto;
   }
 
   .admin-topbar-row {
@@ -2090,6 +2141,26 @@ body.admin-modal-open .admin-main {
     min-width: 760px;
   }
 
+  .admin-create-order .date-change-panel { grid-template-columns: minmax(0, 1fr); }
+
+  .admin-create-items .admin-table-header { display: none; }
+
+  .admin-create-items .admin-table-row {
+    min-width: 0;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    align-items: start;
+    overflow-wrap: anywhere;
+  }
+
+  .admin-create-item-name { grid-column: 1 / -1; }
+  .admin-create-mobile-label {
+    display: block;
+    margin-bottom: 4px;
+    font-size: .75rem;
+    color: var(--admin-muted);
+  }
+  .admin-create-item-qty { width: 100%; }
+  .admin-create-order-paid { min-width: 0; }
   .admin-create-order-actions {
     flex-direction: column;
     align-items: stretch;
@@ -2110,35 +2181,39 @@ body.admin-modal-open .admin-main {
     font-size: 16px;
   }
 
-  .admin-panel {
-    padding: 20px;
-    border-radius: 0;
-    border-left: none;
-    border-right: none;
+  .admin-main :is(.admin-panel, .pickup-day, .admin-action-card, .stonks-card) {
+    border-radius: var(--radius-md);
     background: var(--admin-surface);
-    box-shadow: none;
-  }
-
-  .pickups-stack {
-    gap: 0;
-  }
-
-  .pickup-day,
-  .admin-action-card,
-  .stonks-card {
-    padding: 0;
-    border-radius: 8px;
-    border: 1px solid var(--admin-border);
-    background: var(--admin-surface);
-    box-shadow: 0 1px 3px rgba(0,0,0,0.08);
-    margin: 0 12px 24px;
+    box-shadow: 0 1px 3px rgb(0 0 0 / 8%);
     overflow: hidden;
   }
 
+  .admin-main .pickup-day { padding: 0; }
+
   .admin-action-card {
     padding: 12px;
-    margin-bottom: 24px;
+    border: 1px solid var(--admin-border);
   }
+
+  .admin-main .admin-panel > .panel-header {
+    margin: calc(-1 * var(--admin-card-padding)) calc(-1 * var(--admin-card-padding)) var(--admin-card-padding);
+    padding: 16px 16px 14px;
+    border-bottom: 1px solid var(--admin-border);
+  }
+
+  .admin-main :is(.panel-title, .admin-page-title) {
+    margin: 0;
+    font-size: 18px;
+    font-weight: 700;
+    line-height: 1.2;
+  }
+
+  .admin-main :is(.panel-subtitle, .admin-page-subtitle) {
+    margin: 6px 0 0;
+    line-height: 1.4;
+  }
+
+  .pickup-past-list { padding: 0 16px 16px; }
 
   .stonks-card {
     padding: 20px 16px;
@@ -2165,6 +2240,7 @@ body.admin-modal-open .admin-main {
   }
 
   .pickup-location-header {
+    margin-bottom: 0;
     padding: 16px 16px 14px;
     background: var(--admin-surface);
     border-bottom: 1px solid var(--admin-border);
@@ -2252,9 +2328,17 @@ body.admin-modal-open .admin-main {
     flex: 1;
   }
 
-  .pickup-stock-row {
-    grid-template-columns: 1fr;
-  }
+  .pickup-stock-row { grid-template-columns: minmax(0, 1fr); }
+
+  .date-row { grid-template-columns: minmax(0, 1fr); }
+  .date-row-actions,
+  .date-actions-row { flex-wrap: wrap; }
+  .date-change-panel { grid-template-columns: minmax(0, 1fr); }
+
+  .admin-pricing .pricing-tiers { padding-inline: var(--admin-card-padding); }
+  .pricing-tier-row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .admin-pricing .pricing-save-row { align-self: stretch; width: auto; }
+
 
   .customer-name {
     font-size: 17px;
@@ -2346,11 +2430,7 @@ body.admin-modal-open .admin-main {
     gap: 6px;
   }
 
-  .admin-invoice-price-input {
-    width: 100%;
-    padding: 8px 6px;
-    font-size: 13px;
-  }
+  .admin-invoice-price-input { width: 100%; }
 
   .admin-invoice-summary {
     grid-template-columns: 1fr;
@@ -2389,10 +2469,6 @@ body.admin-modal-open .admin-main {
     border-bottom: none;
     padding-bottom: 0;
     margin: 0;
-  }
-
-  .admin-nav-mobile {
-    display: none;
   }
 
   .admin-button {
