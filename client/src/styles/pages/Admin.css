@@ -361,7 +361,7 @@ body.admin-modal-open .admin-main {
 }
 
 .pricing-tier-row:last-child { border-bottom: none; }
-.admin-pricing > .admin-page-title { margin: 0; }
+.admin-pricing .pickup-location-title { margin: 0; }
 
 .pricing-tier-range,
 .pricing-tier-field {

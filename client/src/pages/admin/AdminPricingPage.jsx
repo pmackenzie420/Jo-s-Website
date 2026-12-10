@@ -83,15 +83,13 @@ export default function AdminPricingPage({ adminLanguage }) {
 
   return (
     <form className="admin-stack admin-pricing" onSubmit={save}>
-      <h2 className="admin-page-title">{t('pricing.title', adminLanguage)}</h2>
-
       {rules.categories.map((category) => {
         const categoryLabel = CATEGORY_LABELS[category.key]?.[adminLanguage] || category.key;
         const tiers = [...category.tiers].sort((a, b) => b.minQty - a.minQty);
         return (
           <section className="pickup-day" key={category.key}>
             <div className="pickup-location-header">
-              <h3 className="pickup-location-title">{categoryLabel}</h3>
+              <h2 className="pickup-location-title">{categoryLabel}</h2>
             </div>
             <div className="pricing-tiers">
               {tiers.map((tier, index) => {

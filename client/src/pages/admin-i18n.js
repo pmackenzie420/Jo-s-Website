@@ -11,7 +11,6 @@ const ADMIN_STRINGS = {
   'tab.pricing':            { en: 'Prices',          fr: 'Prix' },
   'tab.productOrders':      { en: 'Product Requests', fr: 'Demandes de produits' },
 
-  'pricing.title':          { en: 'Price list settings', fr: 'Tarifs' },
   'pricing.loading':        { en: 'Loading prices...', fr: 'Chargement des prix...' },
   'pricing.loadError':      { en: 'Could not load prices.', fr: 'Impossible de charger les prix.' },
   'pricing.previewReadOnly': { en: 'The current backend does not support price editing yet. These are the saved defaults; changes cannot be saved in this preview.', fr: 'Le serveur actuel ne permet pas encore de modifier les prix. Voici les tarifs par défaut; les changements ne peuvent pas être enregistrés dans cet aperçu.' },
