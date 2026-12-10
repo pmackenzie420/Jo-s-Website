@@ -151,41 +151,13 @@
   }
 }
 
-.faqp-topics {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 8px 20px;
-  margin-top: 20px;
-}
-
-.faqp-topics a {
-  padding-bottom: 4px;
-  color: var(--color-accent);
-  text-decoration: none;
-}
-
-.faqp-topics a[aria-current="page"],
-.faqp-topics a:hover {
-  text-decoration: underline;
-  text-underline-offset: 4px;
-}
+.faqp-topics { margin-top: 8px; }
 
 @media (max-width: 480px) {
   .faqp-topics {
-    flex-wrap: nowrap;
-    justify-content: safe center;
-    gap: clamp(6px, 2vw, 12px);
+    --category-tab-gap: clamp(6px, 2vw, 12px);
+    --category-tab-font-size: clamp(.75rem, 3.3vw, 1rem);
     overflow-x: auto;
-    margin-inline: -1rem;
-    padding: 2px;
-  }
-
-  .faqp-topics a {
-    display: inline-flex;
-    align-items: center;
-    min-height: 44px;
-    font-size: clamp(.75rem, 3.3vw, 1rem);
-    white-space: nowrap;
+    margin-inline: -1.25rem;
   }
 }

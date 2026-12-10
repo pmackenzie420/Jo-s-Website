@@ -1,5 +1,6 @@
 import { useId, useState } from 'react';
 import { Link, NavLink } from 'react-router-dom';
+import '../../styles/components/CategoryTabs.css';
 import '../../styles/pages/FaqPage.css';
 
 const topics = [
@@ -28,7 +29,7 @@ export default function FaqPage({ title, subtitle, contactLabel, categories, lan
             </Link>
           </p>
         )}
-        <nav className="faqp-topics" aria-label={lang === 'fr' ? 'Sujets de la FAQ' : 'FAQ topics'}>
+        <nav className="category-tabs faqp-topics" aria-label={lang === 'fr' ? 'Sujets de la FAQ' : 'FAQ topics'}>
           {topics.map(topic => <NavLink key={topic.path} to={'/faq/' + topic.path}>{topic[lang]}</NavLink>)}
         </nav>
       </div>

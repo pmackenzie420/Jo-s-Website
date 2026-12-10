@@ -1,6 +1,7 @@
 import { useLayoutEffect, useRef, useState } from 'react';
 import { useOutletContext } from 'react-router-dom';
 import { products, lineKey, MAX_QUANTITY, formatPrice } from '../utils/productCart';
+import '../styles/components/CategoryTabs.css';
 import '../styles/pages/Products.css';
 
 const labels = {
@@ -83,7 +84,7 @@ export default function Products({ lang }) {
   return <main className="farm-store page-content">
     <header className="farm-masthead">
       <h1 className="page-title">{t.title}</h1>
-      <nav aria-label={t.categories}>
+      <nav className="category-tabs" aria-label={t.categories}>
         {['all', 'meat', 'merch'].map(key => <button type="button" key={key} aria-pressed={category === key} onClick={() => setCategory(key)}>{t.tabs[key]}</button>)}
       </nav>
     </header>

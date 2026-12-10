@@ -9,33 +9,6 @@
   letter-spacing: normal;
 }
 
-.farm-masthead nav {
-  display: flex;
-  justify-content: center;
-  align-items: stretch;
-  gap: clamp(10px, 2.5vw, 22px);
-  padding-top: 12px;
-}
-
-.farm-masthead button {
-  min-height: 44px;
-  padding: 8px 0 6px;
-  background: transparent;
-  border: 0;
-  border-bottom: 2px solid transparent;
-  color: var(--color-text-strong);
-  font-size: clamp(14px, 1.4vw, 18px);
-  white-space: nowrap;
-  cursor: pointer;
-}
-
-.farm-masthead button[aria-pressed=true] {
-  border-color: var(--color-accent);
-  color: var(--color-accent);
-  font-weight: 700;
-}
-
-.farm-masthead button:hover { color: var(--color-accent); }
 .farm-department { margin-top: 18px; }
 .farm-department + .farm-department { margin-top: 32px; }
 .farm-department h2 { margin: 0 0 10px; font-size: 21px; }
