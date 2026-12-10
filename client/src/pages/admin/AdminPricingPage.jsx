@@ -127,7 +127,7 @@ export default function AdminPricingPage({ adminLanguage }) {
   if (!rules) return <div className="admin-panel" role="alert">{error}</div>;
 
   return (
-    <div className="admin-stack">
+    <div className="admin-stack admin-pricing">
       <section className="pickup-day">
         <div className="pickup-location-header">
           <div>
@@ -147,7 +147,7 @@ export default function AdminPricingPage({ adminLanguage }) {
               {t('pricing.addTier', adminLanguage)}
             </button>
           </div>
-          <div className="admin-stack">
+          <div className="admin-stack pricing-tiers">
             {[...category.tiers]
               .sort((a, b) => Number(b.minQty) - Number(a.minQty))
               .map((tier) => {

@@ -1,4 +1,6 @@
 const ADMIN_STRINGS = {
+  'nav.sections':           { en: 'Admin sections', fr: 'Sections de l’administration' },
+
   // Tabs
   'tab.pickups':            { en: 'Pickups',        fr: 'Ramassages' },
   'tab.stock':              { en: 'Stock',           fr: 'Inventaire' },

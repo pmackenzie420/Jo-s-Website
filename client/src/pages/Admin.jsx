@@ -1,4 +1,4 @@
-import { lazy, Suspense, useEffect, useState } from 'react';
+import { lazy, Suspense, useEffect, useRef, useState } from 'react';
 import useMediaQuery from '../hooks/useMediaQuery';
 import '../styles/pages/Admin.css';
 import AdminToast from './admin/AdminToast';
@@ -128,6 +128,26 @@ export default function Admin() {
 
   const isMobile = useMediaQuery('(max-width: 767px)');
   const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const menuButton = useRef(null);
+  const main = useRef(null);
+  const tabs = getTabConfig(adminLanguage);
+
+  useEffect(() => {
+    if (isMobile && main.current) main.current.scrollTop = 0;
+    setIsMenuOpen(false);
+  }, [activeTab, isMobile]);
+
+  useEffect(() => {
+    if (!isMenuOpen) return undefined;
+    const onKeyDown = (event) => {
+      if (event.key === 'Escape') {
+        setIsMenuOpen(false);
+        menuButton.current?.focus();
+      }
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [isMenuOpen]);
 
   useEffect(() => {
     const root = document.documentElement;
@@ -179,6 +199,7 @@ export default function Admin() {
         <AdminToast notice={notice} onAction={handleNoticeAction} />
         <header className="admin-topbar">
           <div className="admin-topbar-row">
+            <span className="admin-mobile-section">{tabs.find(tab => tab.key === activeTab)?.label}</span>
             <div className="admin-language-toggle" role="group" aria-label={t('toggle.ariaLabel', adminLanguage)}>
               <button
                 type="button"
@@ -200,8 +221,9 @@ export default function Admin() {
             </div>
             <button
               className="admin-menu-toggle"
+              ref={menuButton}
               type="button"
-              aria-label="Toggle navigation menu"
+              aria-label={t('nav.sections', adminLanguage)}
               aria-expanded={isMenuOpen}
               aria-controls="admin-mobile-menu"
               onClick={() => setIsMenuOpen((open) => !open)}
@@ -211,8 +233,8 @@ export default function Admin() {
               <span className="admin-menu-bar" />
             </button>
           </div>
-          <nav className="admin-tabs" aria-label="Admin sections">
-            {getTabConfig(adminLanguage).map((tab) => (
+          <nav className="admin-tabs" aria-label={t('nav.sections', adminLanguage)}>
+            {tabs.map((tab) => (
               <button
                 key={tab.key}
                 className={`admin-tab-button ${activeTab === tab.key ? 'active' : ''}`}
@@ -226,14 +248,19 @@ export default function Admin() {
           </nav>
           <div
             id="admin-mobile-menu"
+            hidden={!isMenuOpen}
             className={`admin-mobile-menu${isMenuOpen ? ' open' : ''}`}
           >
-            <nav className="admin-mobile-menu-nav">
-              {getTabConfig(adminLanguage).map((tab) => (
+            <nav className="admin-mobile-menu-nav" aria-label={t('nav.sections', adminLanguage)}>
+              {tabs.map((tab) => (
                 <button
                   key={tab.key}
                   className={`admin-mobile-nav-button${activeTab === tab.key ? ' active' : ''}`}
-                  onClick={() => { setIsMenuOpen(false); handleTabChange(tab.key); }}
+                  onClick={() => {
+                    setIsMenuOpen(false);
+                    handleTabChange(tab.key);
+                    menuButton.current?.focus();
+                  }}
                   type="button"
                   aria-current={activeTab === tab.key ? 'page' : undefined}
                 >
@@ -245,6 +272,7 @@ export default function Admin() {
         </header>
 
         <main
+          ref={main}
           className={`admin-main ${
             activeTab === 'pickups' || activeTab === 'stock' ? 'admin-main-pickups' : ''
           }`}
@@ -376,25 +404,11 @@ export default function Admin() {
           {activeTab === 'productOrders' && <AdminProductOrdersPage adminLanguage={adminLanguage} />}
         </main>
 
-        {AdminChickenEasterEgg && (
+        {AdminChickenEasterEgg && !isMobile && (
           <Suspense fallback={null}>
             <AdminChickenEasterEgg />
           </Suspense>
         )}
-
-        <nav className="admin-nav admin-nav-mobile">
-          {getTabConfig(adminLanguage).map((tab) => (
-            <button
-              key={tab.key}
-              className={`admin-nav-button ${activeTab === tab.key ? 'active' : ''}`}
-              onClick={() => handleTabChange(tab.key)}
-              type="button"
-              aria-current={activeTab === tab.key ? 'page' : undefined}
-            >
-              <span className="nav-label">{tab.label}</span>
-            </button>
-          ))}
-        </nav>
       </div>
 
       <AdminCustomerModal
