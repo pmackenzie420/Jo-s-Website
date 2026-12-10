@@ -165,11 +165,13 @@ export default function SiteHeader({ lang, setLang, cartCount, openCart }) {
     const cartButton = <button type="button" className="nav-cart" aria-haspopup="dialog" aria-controls="product-cart"
         aria-label={lang === 'fr' ? `Panier de produits (${cartCount})` : `Product cart (${cartCount})`}
         onClick={() => { setIsMenuOpen(false); openCart(); }}>
-        <svg width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-            <path d="M2 3h3l2.6 12.1a1.6 1.6 0 0 0 1.6 1.3h9.6M6 6h15l-1.8 7H7.5" />
-            <circle cx="9.5" cy="20" r="1.2" /><circle cx="18" cy="20" r="1.2" />
-        </svg>
-        <span aria-hidden="true">{cartCount}</span>
+        <span className="nav-cart-icon" aria-hidden="true">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+                <path d="M3 10h18l-2 9H5l-2-9ZM7 10l4-6m6 6-4-6M9 13v3m6-3v3" />
+            </svg>
+            {cartCount > 0 && <span className="nav-cart-count">{cartCount}</span>}
+        </span>
     </button>;
 
     return (
